@@ -1,0 +1,108 @@
+.about-page {
+    min-height: 100svh;
+    color: #080808;
+    overflow-x: hidden;
+}
+
+.about-content {
+    width: calc(100% - 64px);
+    margin: 0 auto;
+    padding: 70px 0 10vh;
+}
+
+.about-content h1 {
+    margin: 0 0 8px -0.055em;
+    font-size: clamp(58px, 7.2vw, 140px);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: .98;
+}
+
+.hobbies-image {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.hobby-copy {
+    display: grid;
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+    gap: clamp(16px, 2.25vw, 42px);
+    margin-top: 28px;
+}
+
+.hobby-copy p {
+    margin: 0;
+    font-size: clamp(14px, 1.2vw, 19px);
+    line-height: 1.2;
+}
+
+.about-bio {
+    display: grid;
+    grid-template-columns: clamp(150px, 14vw, 245px) minmax(0, 1fr);
+    align-items: end;
+    gap: clamp(28px, 2.5vw, 48px);
+    margin-top: clamp(90px, 10vw, 180px);
+}
+
+.about-bio img {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.about-bio p {
+    margin: 0 0 -0.08em;
+    font-size: clamp(25px, 3vw, 58px);
+    letter-spacing: -0.035em;
+    line-height: 1.15;
+}
+
+@media (max-width: 760px) {
+    .about-content {
+        width: calc(100% - 36px);
+        padding-top: 74px;
+    }
+
+    .about-content h1 {
+        margin-bottom: 18px;
+        font-size: clamp(48px, 12vw, 88px);
+    }
+
+    .hobby-copy {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        column-gap: 20px;
+        row-gap: 24px;
+        margin-top: 22px;
+    }
+
+    .hobby-copy p {
+        font-size: 15px;
+    }
+
+    .about-bio {
+        grid-template-columns: minmax(110px, 32vw) minmax(0, 1fr);
+        align-items: end;
+        gap: 18px;
+        margin-top: 80px;
+    }
+
+    .about-bio p {
+        font-size: clamp(20px, 5.4vw, 34px);
+    }
+}
+
+@media (max-width: 480px) {
+    .hobby-copy {
+        grid-template-columns: 1fr;
+    }
+
+    .about-bio {
+        grid-template-columns: 1fr;
+        margin-top: 72px;
+    }
+
+    .about-bio img {
+        width: 55%;
+    }
+}

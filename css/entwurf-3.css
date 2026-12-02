@@ -1,0 +1,77 @@
+.entwurf-seite {
+    height: 100svh;
+    overflow: hidden;
+    background: #fff;
+}
+
+.horizontal-entwurf {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100svh;
+    place-items: center;
+    overflow: hidden;
+    perspective: 1400px;
+    touch-action: pan-y;
+}
+
+.entwurf-link {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: clamp(200px, 20vw, 340px);
+    aspect-ratio: 1.5;
+    border-radius: 22px;
+    text-decoration: none;
+    transform:
+        translate(-50%, -50%)
+        translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px))
+        scale(var(--size, 1));
+    transform-origin: center;
+    opacity: var(--opacity, 1);
+    z-index: var(--depth, 1);
+    transition:
+        transform 760ms cubic-bezier(.2, .78, .2, 1),
+        opacity 620ms ease,
+        filter 760ms ease;
+    filter: brightness(var(--brightness, 1));
+    cursor: pointer;
+    will-change: transform, opacity;
+}
+
+.entwurf-karte {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 5px solid #d3d3d3;
+    border-radius: inherit;
+    background: #d3d3d3;
+    object-fit: cover;
+    box-shadow: 0 16px 34px rgb(0 0 0 / 12%);
+}
+
+.entwurf-karte.flaeche {
+    background: #d3d3d3;
+}
+
+.entwurf-seite:not(.entwurf-bereit) .entwurf-link {
+    transition: none;
+}
+
+@media (max-width: 700px) {
+    .entwurf-link {
+        width: 46vw;
+        border-radius: 16px;
+    }
+
+    .entwurf-karte {
+        border-width: 4px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entwurf-link {
+        transition-duration: 1ms;
+    }
+}

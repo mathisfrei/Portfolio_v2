@@ -1,0 +1,114 @@
+.entwurf-seite {
+    height: 100svh;
+    overflow: hidden;
+    background: #fff;
+    font-family: "Poly Sans", Arial, sans-serif;
+}
+
+.horizontal-entwurf {
+    position: relative;
+    display: grid;
+    width: 100%;
+    height: 100svh;
+    place-items: center;
+    overflow: hidden;
+    perspective: 1500px;
+    touch-action: pan-y;
+}
+
+.entwurf-link {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: block;
+    width: min(67vw, 1320px, 102vh);
+    aspect-ratio: 1.5;
+    border-radius: 15px;
+    text-decoration: none;
+    transform:
+        translate(-50%, -50%)
+        translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px))
+        perspective(1200px)
+        translateY(var(--lift, 0px))
+        rotateY(var(--tilt, 0deg))
+        rotateZ(var(--roll, 0deg))
+        scale(var(--size, 1));
+    transform-origin: center;
+    transform-style: preserve-3d;
+    opacity: var(--opacity, 1);
+    z-index: var(--depth, 1);
+    transition:
+        transform 720ms cubic-bezier(.2, .78, .2, 1),
+        opacity 520ms ease,
+        filter 720ms ease;
+    filter: brightness(var(--brightness, 1));
+    cursor: pointer;
+    will-change: transform, opacity;
+}
+
+.entwurf-karte {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border: 0;
+    border-radius: inherit;
+    background: #d3d3d3;
+    object-fit: cover;
+    box-shadow: none;
+}
+
+.entwurf-karte.flaeche {
+    background: #d3d3d3;
+}
+
+.entwurf-link[aria-current="true"] .entwurf-karte {
+    box-shadow: none;
+}
+
+.projekt-titel {
+    position: absolute;
+    z-index: 200;
+    top: var(--title-y, 86%);
+    left: 50%;
+    margin: 0;
+    color: #17120f;
+    font-size: clamp(22px, 2.1vw, 42px);
+    font-weight: 400;
+    line-height: 1.15;
+    text-align: center;
+    white-space: nowrap;
+    transform: translateX(-50%);
+}
+
+.projekt-titel.einblenden {
+    animation: titel-fade-unten 560ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes titel-fade-unten {
+    from { opacity: 0; transform: translate(-50%, 14px); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.entwurf-seite:not(.entwurf-bereit) .entwurf-link {
+    transition: none;
+}
+
+@media (max-width: 700px) {
+    .entwurf-link {
+        width: min(84vw, 168vh);
+    }
+
+    .entwurf-karte {
+        border-radius: 10px;
+    }
+
+    .projekt-titel {
+        font-size: clamp(20px, 5vw, 30px);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .entwurf-link {
+        transition-duration: 1ms;
+    }
+}
