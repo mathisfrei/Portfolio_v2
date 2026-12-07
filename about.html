@@ -3,36 +3,47 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/style.css" />
-    <link rel="stylesheet" href="css/about.css" />
+    <link rel="stylesheet" href="css/style.css?v=4" />
+    <link rel="stylesheet" href="css/about.css?v=11" />
     <title>About me – Mathis Frei</title>
-    <script src="js/header-contrast.js" defer></script>
+    <script src="js/header-contrast.js?v=6" defer></script>
     <script src="js/custom-cursor.js" defer></script>
 </head>
 <body class="about-page">
     <header class="site-header">
-        <a href="index.html">projects</a>
         <a href="about.html" aria-current="page">about me</a>
+        <a href="index.html">projects</a>
     </header>
 
     <main class="about-content">
-        <h1>Mathis Oskar Frei</h1>
+        <h1 class="about-title">Mathis Oskar Frei</h1>
 
         <section class="hobbies" aria-label="Meine Interessen">
-            <img class="hobbies-image" src="Bilder_portfolio/Hobby_website_v3.png" alt="Mathis in fünf Rollen: Kochen, Sport, Haare schneiden, Schiedsrichter und Nähen" />
-            <div class="hobby-copy">
-                <p>Das Kochen machte mir schon als Kind immer Spass. Seit Sommer 2025 ernähre ich mich vegan und habe mir die pflanzenbasierte Küche selbst beigebracht. Gerne versuche ich, traditionelle Fleischgerichte in vegane Alternativen umzuwandeln.</p>
-                <p>In meiner Freizeit mache ich gerne Sport. Vor zwei Jahren habe ich dabei den Kraftsport für mich entdeckt und gehe seither mal mehr, mal weniger regelmässig ins Fitnessstudio.</p>
-                <p>Während der Corona-Pandemie begann ich, meinen Brüdern die Haare zu schneiden. Kurz darauf vertraute mir auch mein Vater seine Haare an. Alle drei sind bis heute glückliche Kunden von mir :). Mittlerweile schneide ich mir die Haare auch selbst.</p>
-                <p>Nach einer siebenjährigen Fussballkarriere merkte ich, dass mir das Fussballspielen im Verein nicht mehr gleich viel Spass machte. Den Fussballplatz wollte ich dennoch nicht ganz verlassen und startete deshalb 2022 als Schiedsrichter. Bis heute macht mir das Pfeifen Spass und ich merke, wie mir das Schiedsrichterwesen auch neben dem Platz hilft.</p>
-                <p>Mode ist ebenfalls ein grosses Interesse von mir. Neben dem Einkaufen von Kleidung nähe ich auch selbst und nehme häufig Reparaturen oder Ausbesserungen an meinen Kleidungsstücken vor.</p>
+            <div class="hobbies-image" aria-label="Mathis in fünf Rollen: Kochen, Sport, Haare schneiden, Schiedsrichter und Nähen">
+                <img class="hobbies-base-image" src="Bilder_portfolio/Hobby_website_v3.png" alt="" aria-hidden="true" />
+                <button class="hobby-panel" type="button" aria-label="Kochen">
+                    <span class="hobby-gradient" aria-hidden="true"></span>
+                    <span class="hobby-description">Das Kochen machte mir schon als Kind immer Spass. Seit Sommer 2025 ernähre ich mich vegan und habe mir die pflanzenbasierte Küche selbst beigebracht. Gerne versuche ich, traditionelle Fleischgerichte in vegane Alternativen umzuwandeln.</span>
+                </button>
+                <button class="hobby-panel" type="button" aria-label="Sport">
+                    <span class="hobby-gradient" aria-hidden="true"></span>
+                    <span class="hobby-description">In meiner Freizeit mache ich gerne Sport. Vor zwei Jahren habe ich dabei den Kraftsport für mich entdeckt und gehe seither mal mehr, mal weniger regelmässig ins Fitnessstudio.</span>
+                </button>
+                <button class="hobby-panel" type="button" aria-label="Haare schneiden">
+                    <span class="hobby-gradient" aria-hidden="true"></span>
+                    <span class="hobby-description">Während der Corona-Pandemie begann ich, meinen Brüdern die Haare zu schneiden. Kurz darauf vertraute mir auch mein Vater seine Haare an. Alle drei sind bis heute glückliche Kunden von mir :). Mittlerweile schneide ich mir die Haare auch selbst.</span>
+                </button>
+                <button class="hobby-panel" type="button" aria-label="Schiedsrichter">
+                    <span class="hobby-gradient" aria-hidden="true"></span>
+                    <span class="hobby-description">Nach einer siebenjährigen Fussballkarriere merkte ich, dass mir das Fussballspielen im Verein nicht mehr gleich viel Spass machte. Den Fussballplatz wollte ich dennoch nicht ganz verlassen und startete deshalb 2022 als Schiedsrichter. Bis heute macht mir das Pfeifen Spass und ich merke, wie mir das Schiedsrichterwesen auch neben dem Platz hilft.</span>
+                </button>
+                <button class="hobby-panel" type="button" aria-label="Nähen und Mode">
+                    <span class="hobby-gradient" aria-hidden="true"></span>
+                    <span class="hobby-description">Mode ist ebenfalls ein grosses Interesse von mir. Neben dem Einkaufen von Kleidung nähe ich auch selbst und nehme häufig Reparaturen oder Ausbesserungen an meinen Kleidungsstücken vor.</span>
+                </button>
             </div>
         </section>
 
-        <section class="about-bio" aria-label="Über mich">
-            <img src="Bilder_portfolio/Portrait_rosa.png" alt="Portrait von Mathis vor rosa Hintergrund" />
-            <p>Ich heisse Mathis Frei und wurde am 15.06.2007 geboren<br>(19 Jahre alt). Ich wohne in Lenzburg, in der Nähe von Zürich, in der Schweiz. Aktuell befinde ich mich im dritten Ausbildungsjahr an der Fachklasse Grafik in Luzern.</p>
-        </section>
     </main>
 </body>
 </html>

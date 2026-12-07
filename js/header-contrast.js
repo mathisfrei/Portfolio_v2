@@ -1,5 +1,31 @@
 const headerLinks = Array.from(document.querySelectorAll(".site-header a"));
 if (headerLinks.length) {
+    const siteHeader = document.querySelector(".site-header");
+
+    if (document.body.classList.contains("about-page")) {
+        function updateAboutHeaderBar() {
+            siteHeader?.classList.toggle("about-scrolled", window.scrollY > 0);
+        }
+
+        window.addEventListener("scroll", updateAboutHeaderBar, { passive: true });
+        updateAboutHeaderBar();
+    }
+
+    if (document.body.classList.contains("project-detail-page")) {
+        const projectWork = document.querySelector(".project-work");
+
+        function updateProjectHeader() {
+            if (!siteHeader || !projectWork) return;
+            const headerBottom = siteHeader.getBoundingClientRect().bottom;
+            const whiteSurfaceReachedHeader = projectWork.getBoundingClientRect().top <= headerBottom;
+            siteHeader.classList.toggle("header-on-white", whiteSurfaceReachedHeader);
+        }
+
+        window.addEventListener("scroll", updateProjectHeader, { passive: true });
+        window.addEventListener("resize", updateProjectHeader);
+        updateProjectHeader();
+    } else {
+
     const sampleCanvas = document.createElement("canvas");
     sampleCanvas.width = 1;
     sampleCanvas.height = 1;
@@ -51,23 +77,40 @@ if (headerLinks.length) {
 
     function updateHeaderContrast() {
         headerLinks.forEach((link) => {
-            const rect = link.getBoundingClientRect();
-            const columns = 7;
-            const rows = 3;
-            let totalLuminance = 0;
-            let sampleCount = 0;
+            if (document.body.classList.contains("about-page") && siteHeader.classList.contains("about-scrolled")) {
+                link.style.backgroundImage = "none";
+                link.style.backgroundClip = "border-box";
+                link.style.webkitBackgroundClip = "border-box";
+                link.style.color = "#000";
+                link.style.webkitTextFillColor = "#000";
+                return;
+            }
 
-            for (let row = 0; row < rows; row += 1) {
-                for (let column = 0; column < columns; column += 1) {
+            const rect = link.getBoundingClientRect();
+            const columns = 30;
+            const rows = 3;
+
+            const luminances = [];
+            for (let column = 0; column < columns; column += 1) {
+                let totalLuminance = 0;
+                for (let row = 0; row < rows; row += 1) {
                     const x = rect.left + rect.width * (column + 0.5) / columns;
                     const y = rect.top + rect.height * (row + 0.5) / rows;
                     totalLuminance += getBackgroundLuminance(x, y);
-                    sampleCount += 1;
                 }
+                luminances.push(totalLuminance / rows);
             }
 
-            const averageLuminance = totalLuminance / sampleCount;
-            link.style.color = averageLuminance < 128 ? "#fff" : "#000";
+            const stops = luminances.map((luminance, index) => {
+                const gray = Math.round(255 - luminance);
+                const position = index / (columns - 1) * 100;
+                return `rgb(${gray} ${gray} ${gray}) ${position}%`;
+            });
+            link.style.backgroundImage = `linear-gradient(to right, ${stops.join(", ")})`;
+            link.style.backgroundClip = "text";
+            link.style.webkitBackgroundClip = "text";
+            link.style.color = "#000";
+            link.style.webkitTextFillColor = "transparent";
         });
     }
 
@@ -89,4 +132,5 @@ if (headerLinks.length) {
     });
     window.setInterval(scheduleHeaderContrast, 120);
     updateHeaderContrast();
+    }
 }

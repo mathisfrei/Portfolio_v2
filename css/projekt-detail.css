@@ -4,6 +4,26 @@
     background: #fff;
 }
 
+.project-detail-page .site-header {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 120ms linear;
+}
+
+.project-detail-page .site-header a {
+    color: #fff;
+    transition: color 120ms linear;
+}
+
+.project-detail-page .site-header.header-on-white {
+    background: #fff;
+    border-bottom-color: #000;
+}
+
+.project-detail-page .site-header.header-on-white a {
+    color: #000;
+}
+
 .project-cover {
     position: sticky;
     z-index: 1;
@@ -89,6 +109,14 @@
     object-position: center calc(50% - 24px);
 }
 
+.project-cover-image.nutristore-cover-image {
+    object-position: center calc(50% - 18vh);
+}
+
+.project-cover-image.billie-jean-cover-image {
+    object-position: center calc(50% - 4vh);
+}
+
 .project-cover-image.layout1-video {
     width: 90%;
     border: 3px solid #000;
@@ -171,6 +199,15 @@
     margin-inline: auto;
 }
 
+.nutristore-no-gap-before {
+    margin-top: -6vw;
+}
+
+.nutristore-final-image {
+    width: 40%;
+    margin-inline: auto;
+}
+
 .layout1-image-medium {
     width: 80%;
     margin-inline: auto;
@@ -210,6 +247,96 @@
     display: block;
     width: 100%;
     height: 100%;
+    object-fit: contain;
+}
+
+.master-poster {
+    width: 40.55%;
+    margin-inline: auto;
+}
+
+.billie-first-rotated {
+    width: 60%;
+    margin: 0 auto 20vw;
+    transform: translateY(10vw) rotate(-90deg);
+}
+
+.master-video-pair {
+    display: flex;
+    width: 94%;
+    align-items: center;
+    justify-content: center;
+    gap: 1.5vw;
+    margin-inline: auto;
+}
+
+.master-video-pair video {
+    display: block;
+    flex: 0 0 auto;
+    width: auto;
+    height: 44.85vw;
+    object-fit: contain;
+}
+
+.typo-video {
+    display: block;
+    width: 80%;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.typo-process-grid {
+    display: grid;
+    width: 94%;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.5vw;
+    margin-inline: auto;
+}
+
+.typo-final-grid {
+    display: grid;
+    width: 94%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5vw;
+    margin-inline: auto;
+}
+
+.typo-final-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
+}
+
+.typo-process-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+}
+
+.hacktion-third-video {
+    display: block;
+    width: 80%;
+    height: auto;
+    margin-inline: auto;
+    object-fit: contain;
+}
+
+.hacktion-image-grid {
+    display: grid;
+    width: 94%;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1.5vw;
+    margin-inline: auto;
+}
+
+.hacktion-image-grid img {
+    display: block;
+    width: 100%;
+    height: auto;
     object-fit: contain;
 }
 

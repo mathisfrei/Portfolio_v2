@@ -29,7 +29,7 @@ body {
     align-items: center;
     justify-content: space-between;
     height: 48px;
-    padding: 0 32px;
+    padding: 0 1%;
     background: transparent;
     font-size: 17px;
     line-height: 1.2;
@@ -38,6 +38,25 @@ body {
 .site-header a {
     color: #000;
     text-decoration: none;
+}
+
+.about-page .site-header {
+    background: transparent;
+    border-bottom: 1px solid transparent;
+    transition: background-color 120ms linear, border-color 120ms linear;
+}
+
+.about-page .site-header.about-scrolled {
+    background: #fff;
+    border-bottom-color: #000;
+}
+
+.about-page .site-header.about-scrolled a {
+    color: #000 !important;
+    background-image: none !important;
+    background-clip: border-box !important;
+    -webkit-background-clip: border-box !important;
+    -webkit-text-fill-color: #000 !important;
 }
 
 @media (pointer: fine) {
@@ -56,7 +75,8 @@ body {
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: rgb(169 255 81);
+        background: #000;
+        border: 1px solid #fff;
         opacity: 0;
         pointer-events: none;
         transform: translate(-50%, -50%) scale(1);
@@ -85,7 +105,7 @@ body {
 
 @media (max-width: 760px) {
     .site-header {
-        padding-inline: 18px;
+        padding-inline: 1%;
         font-size: 14px;
     }
 }
