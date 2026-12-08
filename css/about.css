@@ -7,7 +7,7 @@
 .about-content {
     width: 94%;
     margin: 0 auto;
-    padding: 70px 0 10vh;
+    padding: 70px 0 3vw;
 }
 
 .about-title {
@@ -18,34 +18,49 @@
     line-height: .98;
 }
 
-.about-bio {
+.about-profile {
+    --bio-font-size: clamp(22px, 2.1vw, 40px);
+    --facts-font-size: 17px;
     display: grid;
-    grid-template-columns: clamp(150px, 14vw, 245px) minmax(0, 1fr);
-    align-items: start;
-    gap: clamp(28px, 2.5vw, 48px);
-    margin-top: clamp(40px, 5vw, 80px);
+    grid-template-columns: minmax(0, 71vw) minmax(0, 1fr);
+    column-gap: 1.5vw;
 }
 
-.about-bio img {
-    display: block;
-    width: 100%;
-    height: auto;
-}
-
-.about-bio-copy p {
-    margin: 0 0 -0.08em;
-    font-size: clamp(25px, 3vw, 58px);
-    letter-spacing: -0.035em;
+.about-bio {
+    font-size: var(--bio-font-size);
+    letter-spacing: 0.01em;
     line-height: 1.15;
 }
 
-.about-bio-copy {
-    padding-right: 7vw;
+.about-bio p {
+    margin: 0;
+}
+
+.about-bio p + p {
+    margin-top: 1em;
+}
+
+.about-facts {
+    align-self: start;
+    margin-top: calc(15px - 0.25em);
+    font-size: var(--facts-font-size);
+    line-height: 1.2;
+    text-align: left;
+    overflow-wrap: anywhere;
+}
+
+.about-facts ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.about-facts ul + ul {
+    margin-top: 1lh;
 }
 
 .hobbies {
-    margin-top: clamp(150px, 20vw, 320px);
-    padding-top: clamp(48px, 7vw, 110px);
+    margin-top: clamp(32px, 7vw, 110px);
     background: #fff;
 }
 
@@ -72,74 +87,46 @@
 .hobby-panel {
     position: relative;
     z-index: 1;
-    display: grid;
     min-width: 0;
-    place-items: center;
-    padding: clamp(10px, 1.5vw, 24px);
+    padding: 0;
     border: 0;
     background: transparent;
-    color: #fff;
+    color: #000;
     font: inherit;
-    text-align: center;
+    font-size: 17px;
+    line-height: 1.2;
+    text-align: left;
     cursor: pointer;
 }
 
-.hobby-panel::before {
-    content: none;
-}
-
-.hobby-gradient {
-    position: absolute;
-    z-index: 0;
-    inset: -28%;
-    background: radial-gradient(ellipse at center,
-        rgb(0 0 0 / 44%) 0%,
-        rgb(0 0 0 / 35%) 30%,
-        rgb(0 0 0 / 19%) 58%,
-        rgb(0 0 0 / 6%) 78%,
-        transparent 100%);
-    opacity: 0;
-    -webkit-backdrop-filter: blur(12px);
-    backdrop-filter: blur(12px);
-    -webkit-mask-image: radial-gradient(ellipse at center, #000 0%, rgb(0 0 0 / 94%) 22%, rgb(0 0 0 / 64%) 48%, rgb(0 0 0 / 24%) 72%, rgb(0 0 0 / 5%) 91%, transparent 100%);
-    mask-image: radial-gradient(ellipse at center, #000 0%, rgb(0 0 0 / 94%) 22%, rgb(0 0 0 / 64%) 48%, rgb(0 0 0 / 24%) 72%, rgb(0 0 0 / 5%) 91%, transparent 100%);
-    transition: opacity 320ms ease-out 150ms;
-    pointer-events: none;
-}
-
-.hobby-panel:hover .hobby-gradient,
-.hobby-panel:focus-visible .hobby-gradient {
-    opacity: 1;
-    transition-delay: 0s;
-}
-
-.hobby-panel:hover,
-.hobby-panel:focus-visible {
-    z-index: 2;
-}
-
 .hobby-description {
-    position: relative;
-    z-index: 1;
-    display: block;
-    padding: clamp(8px, 1vw, 16px);
-    color: #fff;
-    font-size: clamp(14px, 1.4vw, 22px);
-    line-height: 1.2;
+    position: absolute;
+    top: 97%;
+    inset-inline: 0;
+    padding-inline-end: min(12px, 1vw);
+    padding-bottom: 3vw;
+    overflow-wrap: anywhere;
     opacity: 0;
-    transform: translateY(8px);
-    max-width: 34ch;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 240ms ease, visibility 240ms;
 }
 
 .hobby-panel:hover .hobby-description,
 .hobby-panel:focus-visible .hobby-description {
     opacity: 1;
-    transform: translateY(0);
-    transition-delay: 120ms;
+    visibility: visible;
 }
+
 .hobby-panel:focus-visible {
     outline: 2px solid #fff;
     outline-offset: -4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .hobby-description {
+        transition: none;
+    }
 }
 
 @media (max-width: 760px) {
@@ -153,54 +140,19 @@
         font-size: clamp(48px, 12vw, 88px);
     }
 
-    .about-bio {
-        grid-template-columns: minmax(110px, 32vw) minmax(0, 1fr);
-        align-items: start;
-        gap: 18px;
-        margin-top: 8vw;
+    .about-profile {
+        --bio-font-size: clamp(20px, 4.4vw, 28px);
+        --facts-font-size: 14px;
     }
 
-    .about-bio-copy p {
-        font-size: clamp(18px, 4.5vw, 28px);
+    .hobby-panel {
+        font-size: 14px;
     }
-
-    .about-bio-copy {
-        padding-right: 7vw;
-    }
-
-    .hobbies {
-        margin-top: 34vw;
-        padding-top: 14vw;
-        background: #fff;
-    }
-
-    .hobbies-image {
-        width: 100%;
-    }
-
 }
 
 @media (max-width: 480px) {
     .hobbies-image {
         aspect-ratio: 1 / 1.2;
-        grid-template-columns: repeat(5, minmax(0, 1fr));
-    }
-
-    .hobby-panel {
-        padding: 5px;
-    }
-
-    .hobby-panel span {
-        font-size: clamp(10px, 2.7vw, 13px);
-    }
-
-    .about-bio {
-        grid-template-columns: 1fr;
-        gap: 20px;
-    }
-
-    .about-bio img {
-        width: 55%;
     }
 
 }
