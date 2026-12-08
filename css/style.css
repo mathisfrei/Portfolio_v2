@@ -21,6 +21,35 @@ body {
     font-family: "Poly Sans", Arial, sans-serif;
 }
 
+:root {
+    --profile-font-size: clamp(22px, 2.1vw, 40px);
+}
+
+.page-loader {
+    position: fixed;
+    z-index: 2147483647;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    background: #000;
+    color: #fff;
+    font-size: var(--profile-font-size);
+    font-variant-numeric: tabular-nums;
+    letter-spacing: 0.01em;
+    line-height: 1.15;
+}
+
+.page-loader ~ .site-header,
+.page-loader ~ .custom-cursor {
+    visibility: hidden;
+}
+
+@media (max-width: 760px) {
+    :root {
+        --profile-font-size: clamp(20px, 4.4vw, 28px);
+    }
+}
+
 .site-header {
     position: fixed;
     z-index: 2147483647;
