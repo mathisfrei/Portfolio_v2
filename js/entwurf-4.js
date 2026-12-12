@@ -9,7 +9,8 @@ const mobileLayout = window.matchMedia("(max-width: 700px)");
 let activeIndex = 0;
 let wheelDistance = 0;
 let wheelResetTimer;
-let touchStart;
+let swipe;
+let momentumFrame;
 
 function shortestOffset(index) {
     const count = projectCards.length;
@@ -63,7 +64,8 @@ function arrangeCards() {
 }
 
 function showProject(index) {
-    activeIndex = (index + projectCards.length) % projectCards.length;
+    const count = projectCards.length;
+    activeIndex = ((index % count) + count) % count;
     horizontalRail.classList.add("entwurf-wechsel");
     arrangeCards();
     if (projectTitle) {
@@ -75,6 +77,12 @@ function showProject(index) {
     }
 }
 
+function scrollProjects(distance) {
+    const steps = Math.trunc(distance / 55);
+    if (steps) showProject(activeIndex + steps);
+    return distance - steps * 55;
+}
+
 horizontalRail.addEventListener("wheel", (event) => {
     if (event.ctrlKey) return;
     const delta = !mobileLayout.matches && Math.abs(event.deltaX) > Math.abs(event.deltaY)
@@ -82,37 +90,81 @@ horizontalRail.addEventListener("wheel", (event) => {
     if (!delta) return;
 
     event.preventDefault();
-    wheelDistance += delta;
+    cancelAnimationFrame(momentumFrame);
+    wheelDistance = scrollProjects(wheelDistance + delta);
     window.clearTimeout(wheelResetTimer);
-
-    const steps = Math.trunc(wheelDistance / 55);
-    if (steps !== 0) {
-        showProject(activeIndex + steps);
-        wheelDistance -= steps * 55;
-    }
-
     wheelResetTimer = window.setTimeout(() => { wheelDistance = 0; }, 180);
 }, { passive: false });
 
 horizontalRail.addEventListener("touchstart", (event) => {
-    touchStart = mobileLayout.matches && event.touches.length === 1 ? event.touches[0] : null;
+    cancelAnimationFrame(momentumFrame);
+    swipe = null;
+    if (!mobileLayout.matches || event.touches.length !== 1) return;
+
+    const touch = event.touches[0];
+    swipe = {
+        id: touch.identifier,
+        startX: touch.clientX,
+        startY: touch.clientY,
+        lastY: touch.clientY,
+        time: event.timeStamp,
+        velocity: 0,
+        distance: 0,
+        moved: false,
+        vertical: false,
+    };
 }, { passive: true });
 
-horizontalRail.addEventListener("touchcancel", () => { touchStart = null; });
+horizontalRail.addEventListener("touchmove", (event) => {
+    if (!swipe || event.touches.length !== 1) return;
+    const touch = event.touches[0];
+    if (touch.identifier !== swipe.id) return;
 
-horizontalRail.addEventListener("touchend", (event) => {
-    if (!touchStart) return;
-    const start = touchStart;
-    touchStart = null;
-    const end = Array.from(event.changedTouches).find((touch) => touch.identifier === start.identifier);
-    if (!end || event.touches.length) return;
-
-    const deltaY = start.clientY - end.clientY;
-    const deltaX = start.clientX - end.clientX;
-    if (Math.abs(deltaY) < 30 || Math.abs(deltaY) <= Math.abs(deltaX)) return;
+    if (!swipe.vertical) {
+        const x = Math.abs(touch.clientX - swipe.startX);
+        const y = Math.abs(touch.clientY - swipe.startY);
+        if (y < 8 || y <= x) return;
+        swipe.vertical = true;
+    }
 
     if (event.cancelable) event.preventDefault();
-    showProject(activeIndex + Math.sign(deltaY));
+    const delta = swipe.lastY - touch.clientY;
+    const elapsed = Math.max(8, event.timeStamp - swipe.time);
+    swipe.velocity = delta / elapsed;
+    swipe.lastY = touch.clientY;
+    swipe.time = event.timeStamp;
+
+    const distance = swipe.distance + delta;
+    swipe.distance = scrollProjects(distance);
+    swipe.moved ||= swipe.distance !== distance;
+}, { passive: false });
+
+horizontalRail.addEventListener("touchcancel", () => { swipe = null; });
+
+horizontalRail.addEventListener("touchend", (event) => {
+    const gesture = swipe;
+    swipe = null;
+    if (!gesture?.vertical || event.touches.length) return;
+    if (event.cancelable) event.preventDefault();
+
+    let { distance, velocity } = gesture;
+    if (!gesture.moved && Math.abs(distance) >= 30) {
+        showProject(activeIndex + Math.sign(distance));
+        distance = 0;
+    }
+    if (event.timeStamp - gesture.time > 90 || Math.abs(velocity) < .45) return;
+
+    velocity = Math.max(-3.5, Math.min(3.5, velocity));
+    let previousFrame = performance.now();
+    function coast(now) {
+        if (!mobileLayout.matches) return;
+        const elapsed = Math.max(0, Math.min(32, now - previousFrame));
+        previousFrame = now;
+        distance = scrollProjects(distance + velocity * elapsed);
+        velocity *= Math.exp(-elapsed / 170);
+        if (Math.abs(velocity) >= .08) momentumFrame = requestAnimationFrame(coast);
+    }
+    momentumFrame = requestAnimationFrame(coast);
 }, { passive: false });
 
 window.addEventListener("keydown", (event) => {
