@@ -1,9 +1,15 @@
 const horizontalRail = document.querySelector(".horizontal-entwurf");
+const backgroundVideo = horizontalRail.querySelector(".entwurf-hintergrund");
+backgroundVideo.defaultPlaybackRate = 0.5;
+backgroundVideo.playbackRate = 0.5;
+
 const projectCards = Array.from(horizontalRail.querySelectorAll(".entwurf-link"));
 const projectTitle = horizontalRail.querySelector(".projekt-titel");
+const mobileLayout = window.matchMedia("(max-width: 700px)");
 let activeIndex = 0;
 let wheelDistance = 0;
 let wheelResetTimer;
+let touchStart;
 
 function shortestOffset(index) {
     const count = projectCards.length;
@@ -13,32 +19,35 @@ function shortestOffset(index) {
 }
 
 function arrangeCards() {
-    const isMobile = window.innerWidth <= 700;
+    const isMobile = mobileLayout.matches;
     const width = isMobile
-        ? Math.min(horizontalRail.clientWidth * .84, horizontalRail.clientHeight * 1.68)
+        ? horizontalRail.clientWidth * .94
         : Math.min(1320, horizontalRail.clientWidth * .67, horizontalRail.clientHeight * .68 * 1.5);
     const focalScale = 1;
     const cardHeight = width / 1.5;
-    horizontalRail.style.setProperty("--title-y", `${horizontalRail.clientHeight * .5 + cardHeight * .5 + (isMobile ? 16 : 22)}px`);
+    const titleY = horizontalRail.clientHeight * .5 + cardHeight * (isMobile ? .92 : .5) + (isMobile ? 12 : 22);
+    horizontalRail.style.setProperty("--title-y", `${titleY}px`);
 
     projectCards.forEach((card, index) => {
         const offset = shortestOffset(index);
         const distance = Math.abs(offset);
         const direction = Math.sign(offset);
         const scale = distance === 0 ? focalScale
-            : distance === 1 ? (isMobile ? .46 : .54)
-            : distance === 2 ? (isMobile ? .36 : .40)
+            : distance === 1 ? (isMobile ? .72 : .54)
+            : distance === 2 ? (isMobile ? .58 : .40)
             : .34;
-        const sidePosition = distance === 1 ? width * (isMobile ? .30 : .34)
-            : distance === 2 ? width * (isMobile ? .38 : .48)
+        const sidePosition = distance === 1 ? width * .34
+            : distance === 2 ? width * .48
             : width * (.48 + (distance - 2) * .11);
-        const x = distance === 0 ? 0 : direction * sidePosition;
-        const y = distance === 0 ? 0 : (distance === 1 ? 4 : -4) * direction;
-        const lift = Math.min(14, distance * 4);
+        const x = isMobile || distance === 0 ? 0 : direction * sidePosition;
+        const y = isMobile
+            ? direction * cardHeight * (distance === 1 ? .45 : .61)
+            : distance === 0 ? 0 : (distance === 1 ? 4 : -4) * direction;
+        const lift = isMobile ? 0 : Math.min(14, distance * 4);
 
         card.style.setProperty("--x", `${x}px`);
         card.style.setProperty("--y", `${y}px`);
-        card.style.setProperty("--z", `${distance === 0 ? 48 : 0}px`);
+        card.style.setProperty("--z", `${!isMobile && distance === 0 ? 48 : 0}px`);
         card.style.setProperty("--tilt", "0deg");
         card.style.setProperty("--roll", "0deg");
         card.style.setProperty("--lift", `${lift}px`);
@@ -55,6 +64,7 @@ function arrangeCards() {
 
 function showProject(index) {
     activeIndex = (index + projectCards.length) % projectCards.length;
+    horizontalRail.classList.add("entwurf-wechsel");
     arrangeCards();
     if (projectTitle) {
         const activeCard = projectCards[activeIndex];
@@ -67,7 +77,8 @@ function showProject(index) {
 
 horizontalRail.addEventListener("wheel", (event) => {
     if (event.ctrlKey) return;
-    const delta = Math.abs(event.deltaX) > Math.abs(event.deltaY) ? event.deltaX : event.deltaY;
+    const delta = !mobileLayout.matches && Math.abs(event.deltaX) > Math.abs(event.deltaY)
+        ? event.deltaX : event.deltaY;
     if (!delta) return;
 
     event.preventDefault();
@@ -81,6 +92,27 @@ horizontalRail.addEventListener("wheel", (event) => {
     }
 
     wheelResetTimer = window.setTimeout(() => { wheelDistance = 0; }, 180);
+}, { passive: false });
+
+horizontalRail.addEventListener("touchstart", (event) => {
+    touchStart = mobileLayout.matches && event.touches.length === 1 ? event.touches[0] : null;
+}, { passive: true });
+
+horizontalRail.addEventListener("touchcancel", () => { touchStart = null; });
+
+horizontalRail.addEventListener("touchend", (event) => {
+    if (!touchStart) return;
+    const start = touchStart;
+    touchStart = null;
+    const end = Array.from(event.changedTouches).find((touch) => touch.identifier === start.identifier);
+    if (!end || event.touches.length) return;
+
+    const deltaY = start.clientY - end.clientY;
+    const deltaX = start.clientX - end.clientX;
+    if (Math.abs(deltaY) < 30 || Math.abs(deltaY) <= Math.abs(deltaX)) return;
+
+    if (event.cancelable) event.preventDefault();
+    showProject(activeIndex + Math.sign(deltaY));
 }, { passive: false });
 
 window.addEventListener("keydown", (event) => {

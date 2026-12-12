@@ -1,8 +1,14 @@
 .entwurf-seite {
+    --card-motion-duration: 720ms;
     height: 100svh;
     overflow: hidden;
-    background: #fff;
+    background: #000;
+    color: #fff;
     font-family: "Poly Sans", Arial, sans-serif;
+}
+
+.entwurf-seite .site-header a {
+    color: inherit;
 }
 
 .horizontal-entwurf {
@@ -14,6 +20,16 @@
     overflow: hidden;
     perspective: 1500px;
     touch-action: pan-y;
+}
+
+.entwurf-hintergrund {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    filter: brightness(0.8);
+    pointer-events: none;
 }
 
 .entwurf-link {
@@ -38,7 +54,7 @@
     opacity: var(--opacity, 1);
     z-index: var(--depth, 1);
     transition:
-        transform 720ms cubic-bezier(.2, .78, .2, 1),
+        transform var(--card-motion-duration) cubic-bezier(.2, .78, .2, 1),
         opacity 520ms ease,
         filter 720ms ease;
     filter: brightness(var(--brightness, 1));
@@ -47,6 +63,7 @@
 }
 
 .entwurf-karte {
+    position: relative;
     display: block;
     width: 100%;
     height: 100%;
@@ -61,8 +78,28 @@
     background: #d3d3d3;
 }
 
-.entwurf-link[aria-current="true"] .entwurf-karte {
-    box-shadow: none;
+.entwurf-link::before {
+    --glow-color: rgb(31 31 39 / 0.65);
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: inherit;
+    box-shadow:
+        0 -24px 90px 16px var(--glow-color),
+        24px 0 90px 16px var(--glow-color),
+        0 24px 90px 16px var(--glow-color),
+        -24px 0 90px 16px var(--glow-color);
+    opacity: 0;
+    pointer-events: none;
+}
+
+.entwurf-bereit .entwurf-link[aria-current="true"]::before {
+    opacity: 1;
+    transition: opacity 700ms ease-in-out var(--glow-delay, 0ms);
+}
+
+.entwurf-wechsel {
+    --glow-delay: var(--card-motion-duration);
 }
 
 .projekt-titel {
@@ -71,7 +108,7 @@
     top: var(--title-y, 86%);
     left: 50%;
     margin: 0;
-    color: #17120f;
+    color: inherit;
     font-size: clamp(22px, 2.1vw, 42px);
     font-weight: 400;
     line-height: 1.15;
@@ -94,8 +131,12 @@
 }
 
 @media (max-width: 700px) {
+    .horizontal-entwurf {
+        touch-action: pan-x pinch-zoom;
+    }
+
     .entwurf-link {
-        width: min(84vw, 168vh);
+        width: 94%;
     }
 
     .entwurf-karte {
@@ -104,11 +145,21 @@
 
     .projekt-titel {
         font-size: clamp(20px, 5vw, 30px);
+        width: 94%;
+        white-space: normal;
     }
 }
 
 @media (prefers-reduced-motion: reduce) {
+    .entwurf-seite {
+        --card-motion-duration: 1ms;
+    }
+
     .entwurf-link {
+        transition-duration: 1ms;
+    }
+
+    .entwurf-bereit .entwurf-link[aria-current="true"]::before {
         transition-duration: 1ms;
     }
 }

@@ -408,6 +408,18 @@
 }
 
 @media (max-width: 760px) {
+    .project-cover:has(> video.project-cover-image) {
+        min-height: 0;
+        background: #000;
+    }
+
+    .project-cover > video.project-cover-image {
+        width: 100%;
+        border: 0;
+        object-fit: contain;
+        object-position: center;
+    }
+
     .project-title {
         top: 68px;
         left: 18px;
