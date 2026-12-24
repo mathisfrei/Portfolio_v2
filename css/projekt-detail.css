@@ -6,7 +6,6 @@
 
 .project-detail-page .site-header {
     background: transparent;
-    border-bottom: 1px solid transparent;
     transition: background-color 120ms linear;
 }
 
@@ -17,7 +16,7 @@
 
 .project-detail-page .site-header.header-on-white {
     background: #fff;
-    border-bottom-color: #000;
+    border-color: #000;
 }
 
 .project-detail-page .site-header.header-on-white a {

@@ -3,13 +3,14 @@
     height: 100svh;
     height: 100dvh;
     overflow: hidden;
-    background: #000;
-    color: #fff;
+    background: #fff;
+    color: #000;
     font-family: "Poly Sans", Arial, sans-serif;
 }
 
 .entwurf-seite .site-header {
-    top: env(safe-area-inset-top, 0px);
+    height: calc(48em / 17 + env(safe-area-inset-top, 0px));
+    padding-top: env(safe-area-inset-top, 0px);
     padding-left: max(1%, env(safe-area-inset-left, 0px));
     padding-right: max(1%, env(safe-area-inset-right, 0px));
 }
@@ -28,16 +29,6 @@
     overflow: hidden;
     perspective: 1500px;
     touch-action: pan-y;
-}
-
-.entwurf-hintergrund {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    filter: brightness(0.8);
-    pointer-events: none;
 }
 
 .entwurf-link {
@@ -71,6 +62,8 @@
 }
 
 .entwurf-karte {
+    filter: grayscale(100%);
+    transition: filter 520ms ease;
     position: relative;
     display: block;
     width: 100%;
@@ -82,27 +75,30 @@
     box-shadow: none;
 }
 
+.entwurf-link[aria-current="true"] .entwurf-karte {
+    filter: grayscale(0%);
+}
+
 .entwurf-karte.flaeche {
     background: #d3d3d3;
 }
 
 .entwurf-link::before {
-    --glow-color: rgb(31 31 39 / 0.65);
     content: "";
     position: absolute;
     inset: 0;
     border-radius: inherit;
     box-shadow:
-        0 -24px 90px 16px var(--glow-color),
-        24px 0 90px 16px var(--glow-color),
-        0 24px 90px 16px var(--glow-color),
-        -24px 0 90px 16px var(--glow-color);
+        0 -24px 90px 16px rgb(var(--glow-top) / 0.65),
+        24px 0 90px 16px rgb(var(--glow-right) / 0.65),
+        0 24px 90px 16px rgb(var(--glow-bottom) / 0.65),
+        -24px 0 90px 16px rgb(var(--glow-left) / 0.65);
     opacity: 0;
     pointer-events: none;
 }
 
 .entwurf-bereit .entwurf-link[aria-current="true"]::before {
-    opacity: 1;
+    opacity: 0.5;
     transition: opacity 700ms ease-in-out var(--glow-delay, 0ms);
 }
 

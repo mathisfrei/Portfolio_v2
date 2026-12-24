@@ -19,7 +19,6 @@
 }
 
 .about-profile {
-    --facts-font-size: 17px;
     display: grid;
     grid-template-columns: minmax(0, 71vw) minmax(0, 1fr);
     column-gap: 1.5vw;
@@ -42,7 +41,7 @@
 .about-facts {
     align-self: start;
     margin-top: calc(15px - 0.25em);
-    font-size: var(--facts-font-size);
+    font-size: var(--small-font-size);
     line-height: 1.2;
     text-align: left;
     overflow-wrap: anywhere;
@@ -92,7 +91,7 @@
     background: transparent;
     color: #000;
     font: inherit;
-    font-size: 17px;
+    font-size: var(--small-font-size);
     line-height: 1.2;
     text-align: left;
     cursor: pointer;
@@ -139,13 +138,6 @@
         font-size: clamp(48px, 12vw, 88px);
     }
 
-    .about-profile {
-        --facts-font-size: 14px;
-    }
-
-    .hobby-panel {
-        font-size: 14px;
-    }
 }
 
 @media (max-width: 480px) {

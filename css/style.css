@@ -22,7 +22,92 @@ body {
 }
 
 :root {
+    --cursor-green: rgb(140 255 0);
     --profile-font-size: clamp(22px, 2.1vw, 40px);
+    --small-font-size: clamp(11px, calc(10px + 0.5vw), 17px);
+}
+
+::selection {
+    background: var(--cursor-green);
+    color: #000;
+}
+
+.scroll-arrow {
+    --arrow-bottom: max(clamp(12px, 2vw, 28px), env(safe-area-inset-bottom, 0px));
+    position: fixed;
+    z-index: 2147483646;
+    left: 50%;
+    bottom: var(--arrow-bottom);
+    transform: translateX(-50%);
+    display: grid;
+    place-items: center;
+    width: 1.5em;
+    height: 1.5em;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #000;
+    font: inherit;
+    font-size: var(--profile-font-size);
+    line-height: 1;
+    cursor: pointer;
+    transition: transform 320ms ease-in-out;
+}
+
+.scroll-arrow::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 1px solid #000;
+    border-radius: 50%;
+    background: #fff;
+    pointer-events: none;
+}
+
+.scroll-arrow-glyph {
+    position: relative;
+    pointer-events: none;
+}
+
+.scroll-arrow.is-bouncing .scroll-arrow-glyph {
+    animation: scroll-arrow-bounce 3s ease-in-out infinite;
+}
+
+.scroll-arrow.is-bouncing::before {
+    animation: scroll-circle-bounce 3s ease-in-out infinite;
+}
+
+@keyframes scroll-arrow-bounce {
+    0%, 16%, 32%, 100% { transform: translateY(0); }
+    5%, 21% { transform: translateY(-0.9em); }
+}
+
+@keyframes scroll-circle-bounce {
+    0%, 16%, 32%, 100% { transform: translateY(0); }
+    7%, 23% { transform: translateY(-0.45em); }
+}
+
+.scroll-arrow.is-dismissing {
+    transform: translate(-50%, calc(100% + var(--arrow-bottom) + 1px));
+    visibility: hidden;
+    pointer-events: none;
+    transition: transform 320ms ease-in-out, visibility 0s linear 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-arrow,
+    .scroll-arrow.is-dismissing {
+        transition: none;
+    }
+
+    .scroll-arrow.is-bouncing .scroll-arrow-glyph,
+    .scroll-arrow.is-bouncing::before {
+        animation: none;
+    }
+}
+
+.scroll-arrow[hidden] {
+    display: none;
 }
 
 .page-loader {
@@ -57,10 +142,12 @@ body {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    height: 48px;
+    height: calc(48em / 17);
     padding: 0 1%;
     background: transparent;
-    font-size: 17px;
+    border: 1px solid transparent;
+    border-radius: 0 0 calc(24em / 17) calc(24em / 17);
+    font-size: var(--small-font-size);
     line-height: 1.2;
 }
 
@@ -69,23 +156,10 @@ body {
     text-decoration: none;
 }
 
-.about-page .site-header {
-    background: transparent;
-    border-bottom: 1px solid transparent;
-    transition: background-color 120ms linear, border-color 120ms linear;
-}
-
-.about-page .site-header.about-scrolled {
+.about-page .site-header,
+.entwurf-seite .site-header {
     background: #fff;
-    border-bottom-color: #000;
-}
-
-.about-page .site-header.about-scrolled a {
-    color: #000 !important;
-    background-image: none !important;
-    background-clip: border-box !important;
-    -webkit-background-clip: border-box !important;
-    -webkit-text-fill-color: #000 !important;
+    border-color: #000;
 }
 
 @media (pointer: fine) {
@@ -104,7 +178,7 @@ body {
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: #000;
+        background: var(--cursor-green);
         border: 1px solid #fff;
         opacity: 0;
         pointer-events: none;
@@ -135,7 +209,6 @@ body {
 @media (max-width: 760px) {
     .site-header {
         padding-inline: 1%;
-        font-size: 14px;
     }
 }
 
@@ -153,7 +226,7 @@ body {
     flex-direction: column;
     align-items: flex-end;
     gap: 3px;
-    font: 12px/1.2 "Poly Sans", Arial, sans-serif;
+    font: clamp(10px, calc(8px + 0.3vw), 12px)/1.2 "Poly Sans", Arial, sans-serif;
 }
 
 .seitenwahl a {

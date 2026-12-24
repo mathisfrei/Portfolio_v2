@@ -1,8 +1,4 @@
 const horizontalRail = document.querySelector(".horizontal-entwurf");
-const backgroundVideo = horizontalRail.querySelector(".entwurf-hintergrund");
-backgroundVideo.defaultPlaybackRate = 0.5;
-backgroundVideo.playbackRate = 0.5;
-
 const projectCards = Array.from(horizontalRail.querySelectorAll(".entwurf-link"));
 const projectTitle = horizontalRail.querySelector(".projekt-titel");
 const mobileLayout = window.matchMedia("(max-width: 700px)");
