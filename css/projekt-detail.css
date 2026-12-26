@@ -514,6 +514,25 @@
         padding-bottom: 3vw;
     }
 
+    .postcard-gallery .layout1-image-medium {
+        width: 94%;
+    }
+
+    .postcard-gallery .layout1-image-medium-3 {
+        width: 80%;
+    }
+
+    .postcard-gallery .layout1-image-triplet {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 6vw 1.5vw;
+    }
+
+    .postcard-gallery .layout1-image-triplet img:last-child {
+        grid-column: 1 / -1;
+        justify-self: center;
+        width: calc((100% - 1.5vw) / 2);
+    }
+
     .project-cover > img.nutristore-cover-image {
         object-position: 45% center;
     }
@@ -565,6 +584,11 @@
         width: 94%;
     }
 
+    .jac-image-pair-landscape {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6vw;
+    }
+
     .cache-gallery .layout1-image-pair {
         width: 100%;
         grid-template-columns: minmax(0, 1fr);
@@ -583,6 +607,39 @@
 
     .cache-gallery .layout1-image-medium-2 {
         width: 80%;
+    }
+
+    .hours-gallery .layout1-image-pair {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 6vw;
+    }
+
+    .hours-gallery .hours-pair-medium {
+        display: contents;
+    }
+
+    .hours-gallery .hours-pair-medium .layout1-image:first-child {
+        width: 80%;
+        margin-inline: auto;
+    }
+
+    .hours-gallery .hours-pair-medium .layout1-image:last-child {
+        order: 2;
+        width: 80%;
+        margin-inline: auto;
+    }
+
+    .hours-gallery .layout1-gallery-images > .hours-pair-medium + img {
+        order: 1;
+        width: 94%;
+    }
+
+    .hours-gallery .layout1-gallery-images > .hours-pair-medium + img ~ * {
+        order: 3;
+    }
+
+    .hours-gallery .layout1-image-medium-2 {
+        width: 94%;
     }
 
     :is(.master-gallery, .hacktion-gallery) .master-poster {
