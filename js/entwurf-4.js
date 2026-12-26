@@ -1,6 +1,8 @@
 const horizontalRail = document.querySelector(".horizontal-entwurf");
 const projectCards = Array.from(horizontalRail.querySelectorAll(".entwurf-link"));
 const projectTitle = horizontalRail.querySelector(".projekt-titel");
+const projectSemester = horizontalRail.querySelector(".projekt-semester");
+const projectCaption = horizontalRail.querySelector(".projekt-caption");
 const mobileLayout = window.matchMedia("(max-width: 700px)");
 let activeIndex = 0;
 let wheelDistance = 0;
@@ -22,8 +24,6 @@ function arrangeCards() {
         : Math.min(1320, horizontalRail.clientWidth * .67, horizontalRail.clientHeight * .68 * 1.5);
     const focalScale = 1;
     const cardHeight = width / 1.5;
-    const titleY = horizontalRail.clientHeight * .5 + cardHeight * (isMobile ? .92 : .5) + (isMobile ? 12 : 22);
-    horizontalRail.style.setProperty("--title-y", `${titleY}px`);
 
     projectCards.forEach((card, index) => {
         const offset = shortestOffset(index);
@@ -59,6 +59,15 @@ function arrangeCards() {
     });
 }
 
+function fitMobileTitle() {
+    projectTitle.style.removeProperty("font-size");
+    if (!mobileLayout.matches || projectTitle.scrollWidth <= projectTitle.clientWidth) return;
+
+    const fontSize = parseFloat(getComputedStyle(projectTitle).fontSize);
+    const availableWidth = projectTitle.clientWidth;
+    projectTitle.style.fontSize = `${fontSize * (availableWidth - 1) / projectTitle.scrollWidth}px`;
+}
+
 function showProject(index) {
     const count = projectCards.length;
     activeIndex = ((index % count) + count) % count;
@@ -67,9 +76,11 @@ function showProject(index) {
     if (projectTitle) {
         const activeCard = projectCards[activeIndex];
         projectTitle.textContent = activeCard.dataset.title || `Projekt ${String(activeIndex + 1).padStart(2, "0")}`;
-        projectTitle.classList.remove("einblenden");
-        void projectTitle.offsetWidth;
-        projectTitle.classList.add("einblenden");
+        projectSemester.textContent = activeCard.dataset.semester;
+        fitMobileTitle();
+        projectCaption.classList.remove("einblenden");
+        void projectCaption.offsetWidth;
+        projectCaption.classList.add("einblenden");
     }
 }
 
@@ -176,8 +187,11 @@ window.addEventListener("keydown", (event) => {
 });
 
 window.addEventListener("resize", arrangeCards);
+window.addEventListener("resize", fitMobileTitle);
 arrangeCards();
+fitMobileTitle();
+document.fonts?.ready.then(fitMobileTitle);
 requestAnimationFrame(() => {
     document.body.classList.add("entwurf-bereit");
-    projectTitle?.classList.add("einblenden");
+    projectCaption?.classList.add("einblenden");
 });

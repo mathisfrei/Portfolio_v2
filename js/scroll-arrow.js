@@ -57,6 +57,7 @@
     }
 
     function returnArrow() {
+        if (scrollingElement.scrollTop > 1 || automaticScroll) return;
         clicks = 0;
         dismissed = false;
         arrow.inert = false;
@@ -66,24 +67,37 @@
         arrow.classList.remove("is-dismissing");
     }
 
+    function scheduleReturn() {
+        window.clearTimeout(returnTimer);
+        returnTimer = window.setTimeout(returnArrow, 1000);
+    }
+
     function manualScrollInput() {
         scheduleBounce();
+        window.clearTimeout(returnTimer);
         window.clearTimeout(automaticScrollTimer);
         automaticScroll = false;
         dismissArrow();
+        if (scrollingElement.scrollTop <= 1) scheduleReturn();
     }
 
     window.addEventListener("scroll", () => {
         const scrollTop = Math.max(0, scrollingElement.scrollTop);
         const direction = Math.sign(scrollTop - previousScrollTop);
         previousScrollTop = scrollTop;
+        // Safari can report repeated or negative scroll positions while bouncing at the top.
+        if (scrollTop <= 1 && (dismissed || arrow.hidden) && !automaticScroll) {
+            scheduleBounce();
+            dismissArrow();
+            scheduleReturn();
+            return;
+        }
         if (direction === 0) return;
         scheduleBounce();
         window.clearTimeout(returnTimer);
 
         if (!automaticScroll) {
             dismissArrow();
-            if (direction < 0) returnTimer = window.setTimeout(returnArrow, 1000);
         } else {
             keepAutomaticScrollActive();
         }
@@ -100,6 +114,9 @@
         if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) manualScrollInput();
     });
     window.addEventListener("resize", updateArrow);
+    window.addEventListener("pageshow", () => {
+        if (scrollingElement.scrollTop <= 1 && (dismissed || arrow.hidden)) scheduleReturn();
+    });
     window.addEventListener("load", () => {
         updateArrow();
         scheduleBounce();

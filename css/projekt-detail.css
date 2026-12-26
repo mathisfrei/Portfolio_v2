@@ -16,7 +16,7 @@
 
 .project-detail-page .site-header.header-on-white {
     background: #fff;
-    border-color: #000;
+    --header-outline: #000;
 }
 
 .project-detail-page .site-header.header-on-white a {

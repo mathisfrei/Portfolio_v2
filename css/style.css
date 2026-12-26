@@ -57,7 +57,7 @@ body {
 .scroll-arrow::before {
     content: "";
     position: absolute;
-    inset: 0;
+    inset: 0.075em;
     border: 1px solid #000;
     border-radius: 50%;
     background: #fff;
@@ -66,6 +66,7 @@ body {
 
 .scroll-arrow-glyph {
     position: relative;
+    font-size: inherit;
     pointer-events: none;
 }
 
@@ -132,10 +133,17 @@ body {
 @media (max-width: 760px) {
     :root {
         --profile-font-size: clamp(20px, 4.4vw, 28px);
+        --small-font-size: clamp(13px, calc(12px + 0.5vw), 17px);
+    }
+
+    .scroll-arrow {
+        font-size: calc(var(--profile-font-size) * 2);
     }
 }
 
 .site-header {
+    --header-radius: calc(24em / 17);
+    --header-padding: 1%;
     position: fixed;
     z-index: 2147483647;
     inset: 0 0 auto;
@@ -143,12 +151,22 @@ body {
     align-items: center;
     justify-content: space-between;
     height: calc(48em / 17);
-    padding: 0 1%;
+    padding: 0 var(--header-padding);
     background: transparent;
     border: 1px solid transparent;
-    border-radius: 0 0 calc(24em / 17) calc(24em / 17);
+    border-radius: 0 0 var(--header-radius) var(--header-radius);
     font-size: var(--small-font-size);
     line-height: 1.2;
+}
+
+.site-header::after {
+    content: "";
+    position: absolute;
+    inset: -1px -3px;
+    border: 1px solid var(--header-outline, transparent);
+    border-radius: inherit;
+    clip-path: inset(calc(100% - var(--header-radius) - 2px) 0 0);
+    pointer-events: none;
 }
 
 .site-header a {
@@ -159,7 +177,7 @@ body {
 .about-page .site-header,
 .entwurf-seite .site-header {
     background: #fff;
-    border-color: #000;
+    --header-outline: #000;
 }
 
 @media (pointer: fine) {
@@ -208,7 +226,7 @@ body {
 
 @media (max-width: 760px) {
     .site-header {
-        padding-inline: 1%;
+        --header-padding: 4.5%;
     }
 }
 

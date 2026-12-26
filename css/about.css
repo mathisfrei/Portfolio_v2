@@ -134,8 +134,23 @@
     }
 
     .about-title {
-        margin-bottom: 0;
+        margin-bottom: 16px;
         font-size: clamp(48px, 12vw, 88px);
+    }
+
+    .about-profile {
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1em;
+    }
+
+    .about-facts {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        margin-top: 0;
+    }
+
+    .about-facts ul + ul {
+        margin-top: 0;
     }
 
 }
