@@ -2,6 +2,8 @@
     const scrollingElement = document.scrollingElement;
     const isAboutPage = document.body.classList.contains("about-page");
     const clickLimit = isAboutPage ? 1 : 3;
+    const projectWork = document.querySelector(".project-work");
+    const desktopLayout = window.matchMedia("(min-width: 761px)");
     let clicks = 0;
     let dismissed = false;
     let automaticScroll = false;
@@ -70,7 +72,12 @@
         window.clearTimeout(returnTimer);
         clicks += 1;
         const maxScroll = scrollingElement.scrollHeight - scrollingElement.clientHeight;
-        const scrollTarget = Math.min(maxScroll, scrollingElement.scrollTop + scrollingElement.clientHeight);
+        let scrollTarget = Math.min(maxScroll, scrollingElement.scrollTop + scrollingElement.clientHeight);
+        if (projectWork && desktopLayout.matches) {
+            // Target the actual project panel, even if the previous smooth scroll is still running.
+            const galleryTop = scrollingElement.scrollTop + projectWork.getBoundingClientRect().top;
+            scrollTarget = Math.min(maxScroll, Math.max(scrollingElement.scrollTop, galleryTop * clicks / clickLimit));
+        }
         const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
         keepAutomaticScrollActive();
         window.scrollTo({ top: scrollTarget, behavior: reducedMotion ? "auto" : "smooth" });

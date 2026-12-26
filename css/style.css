@@ -254,6 +254,30 @@ body {
     }
 }
 
+
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+    html {
+        background: #fff;
+        overscroll-behavior-y: none;
+    }
+
+    body:is(.about-page, .entwurf-seite, .project-detail-page) .site-header {
+        height: calc(48em / 17 + env(safe-area-inset-top, 0px));
+        padding-top: env(safe-area-inset-top, 0px);
+        padding-left: max(var(--header-padding), env(safe-area-inset-left, 0px));
+        padding-right: max(var(--header-padding), env(safe-area-inset-right, 0px));
+        background: #fff;
+        --header-outline: #000;
+        transition: none;
+        transform: translateZ(0);
+    }
+
+    body:is(.about-page, .entwurf-seite, .project-detail-page) .site-header a {
+        color: #000;
+        transition: none;
+    }
+}
+
 .entwurf-seite {
     min-height: 100svh;
     background: #fff;

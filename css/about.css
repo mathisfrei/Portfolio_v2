@@ -8,7 +8,7 @@
 .about-content {
     width: 94%;
     margin: 0 auto;
-    padding: 70px 0 3vw;
+    padding: calc(70px + env(safe-area-inset-top, 0px)) 0 3vw;
 }
 
 .about-title {
@@ -330,7 +330,7 @@
 
     .about-content {
         width: 94%;
-        padding-top: 74px;
+        padding-top: calc(74px + env(safe-area-inset-top, 0px));
         padding-bottom: 9vw;
     }
 

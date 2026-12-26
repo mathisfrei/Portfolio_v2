@@ -41,7 +41,7 @@
 .project-title {
     position: absolute;
     z-index: 2;
-    top: 70px;
+    top: calc(70px + env(safe-area-inset-top, 0px));
     left: 32px;
     right: 32px;
     margin: 0 0 0 -0.055em;
@@ -64,7 +64,7 @@
 .project-description {
     position: absolute;
     z-index: 2;
-    top: 70px;
+    top: calc(70px + env(safe-area-inset-top, 0px));
     left: 32px;
     width: min(72vw, 1250px);
     margin: 0;
@@ -86,6 +86,7 @@
 
 .project-cover-stage {
     position: relative;
+    z-index: 0;
     height: 400svh;
 }
 
@@ -419,6 +420,13 @@
     gap: 1.5vw;
 }
 
+@media (min-width: 761px) {
+    .project-detail-page {
+        overflow-x: clip;
+    }
+
+}
+
 @media (max-width: 760px) {
     .typo-process-title {
         font-size: var(--small-font-size);
@@ -678,14 +686,14 @@
     }
 
     .project-title {
-        top: 68px;
+        top: calc(68px + env(safe-area-inset-top, 0px));
         left: 18px;
         right: 18px;
         font-size: clamp(48px, 12vw, 88px);
     }
 
     .project-description {
-        top: 68px;
+        top: calc(68px + env(safe-area-inset-top, 0px));
         left: 18px;
         width: calc(100% - 36px);
         max-width: none;
