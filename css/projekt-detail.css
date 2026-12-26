@@ -254,6 +254,10 @@
     margin-inline: auto;
 }
 
+.billie-first-frame {
+    display: contents;
+}
+
 .billie-first-rotated {
     width: 60%;
     margin: 0 auto 20vw;
@@ -291,6 +295,15 @@
     grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: 0.5vw;
     margin-inline: auto;
+}
+
+.typo-process-title {
+    grid-column: 1 / -1;
+    margin: 0;
+    font-size: var(--profile-font-size);
+    font-weight: 400;
+    line-height: 1.15;
+    letter-spacing: 0.01em;
 }
 
 .typo-final-grid {
@@ -407,6 +420,14 @@
 }
 
 @media (max-width: 760px) {
+    .typo-process-title {
+        font-size: var(--small-font-size);
+    }
+
+    .typo-video {
+        width: 94%;
+    }
+
     .project-detail-page {
         --cover-corner-radius: calc(var(--small-font-size) * 24 / 17);
     }
@@ -430,6 +451,12 @@
         min-height: 0;
         grid-template: minmax(0, 1fr) / minmax(0, 1fr);
         border-radius: 0 0 var(--cover-corner-radius) var(--cover-corner-radius);
+    }
+
+    .project-detail-page .project-work {
+        /* The gallery must cover the full overlap with the sticky cover, even on short projects. */
+        min-height: 100svh;
+        min-height: max(100svh, 100dvh);
     }
 
     .project-work::before {
@@ -456,6 +483,45 @@
         object-position: 60% center;
     }
 
+    .billie-first-frame {
+        display: block;
+        position: relative;
+        width: 80%;
+        aspect-ratio: 1333 / 2000;
+        margin-inline: auto;
+    }
+
+    .billie-first-rotated {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        width: calc(100% * 2000 / 1333);
+        margin: 0;
+        transform: translate(-50%, -50%) rotate(-90deg);
+    }
+
+    .billie-gallery .layout1-image-medium-2 {
+        width: 94%;
+    }
+
+    .billie-gallery .layout1-gallery-images > img:nth-child(3) {
+        position: relative;
+        z-index: 1;
+        margin-top: -9vw;
+    }
+
+    .project-work.billie-gallery {
+        padding-bottom: 3vw;
+    }
+
+    .project-cover > img.nutristore-cover-image {
+        object-position: 45% center;
+    }
+
+    .nutristore-final-image {
+        width: 65%;
+    }
+
     .project-cover:has(> video.project-cover-image) {
         background: #000;
     }
@@ -465,6 +531,77 @@
         border: 0;
         object-fit: contain;
         object-position: center;
+    }
+
+    .master-gallery {
+        --poster-width: 1422;
+    }
+
+    .hacktion-gallery {
+        --poster-width: 1398;
+    }
+
+    .hacktion-gallery .hacktion-third-video {
+        width: 94%;
+    }
+
+    .jac-mobile-large {
+        width: 94%;
+    }
+
+    .jac-image-pair-mixed {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 6vw;
+    }
+
+    .jac-image-pair-mixed img:first-child {
+        width: 80%;
+    }
+
+    .jac-image-pair-mixed img:last-child,
+    .jac-gallery-images > .jac-medium-3 {
+        width: 94%;
+    }
+
+    .cache-gallery .layout1-image-pair {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 6vw;
+    }
+
+    .cache-gallery .layout1-image-pair .layout1-image {
+        width: 94%;
+    }
+
+    .cache-pair-reversed .layout1-image:first-child {
+        order: 2;
+        width: 80%;
+    }
+
+    .cache-gallery .layout1-image-medium-2 {
+        width: 80%;
+    }
+
+    :is(.master-gallery, .hacktion-gallery) .master-poster {
+        width: 94%;
+    }
+
+    :is(.master-gallery, .hacktion-gallery) .master-video-pair {
+        flex-direction: column;
+        gap: 6vw;
+    }
+
+    :is(.master-gallery, .hacktion-gallery) .master-video-pair video:first-child {
+        width: 100%;
+        height: auto;
+    }
+
+    :is(.master-gallery, .hacktion-gallery) .master-video-pair video:last-child {
+        width: auto;
+        height: calc(94vw * 2000 / var(--poster-width));
     }
 
     .project-title {
