@@ -33,7 +33,7 @@ body {
 }
 
 .scroll-arrow {
-    --arrow-bottom: max(clamp(12px, 2vw, 28px), env(safe-area-inset-bottom, 0px));
+    --arrow-bottom: max(clamp(12px, 2vw, 28px), calc(0.75em + env(safe-area-inset-bottom, 0px)));
     position: fixed;
     z-index: 2147483646;
     left: 50%;
@@ -75,17 +75,13 @@ body {
 }
 
 .scroll-arrow.is-bouncing::before {
-    animation: scroll-circle-bounce 3s ease-in-out infinite;
+    --arrow-bounce-offset: var(--circle-bounce-offset, 0.45em);
+    animation: scroll-arrow-bounce 3s ease-in-out infinite;
 }
 
 @keyframes scroll-arrow-bounce {
     0%, 16%, 32%, 100% { transform: translateY(0); }
-    5%, 21% { transform: translateY(-0.9em); }
-}
-
-@keyframes scroll-circle-bounce {
-    0%, 16%, 32%, 100% { transform: translateY(0); }
-    7%, 23% { transform: translateY(-0.45em); }
+    5%, 21% { transform: translateY(var(--arrow-bounce-offset, 0.69em)); }
 }
 
 .scroll-arrow.is-dismissing {
@@ -115,14 +111,7 @@ body {
     position: fixed;
     z-index: 2147483647;
     inset: 0;
-    display: grid;
-    place-items: center;
-    background: #000;
-    color: #fff;
-    font-size: var(--profile-font-size);
-    font-variant-numeric: tabular-nums;
-    letter-spacing: 0.01em;
-    line-height: 1.15;
+    background: #fff;
 }
 
 .page-loader ~ .site-header,

@@ -3,12 +3,20 @@ const projectCards = Array.from(horizontalRail.querySelectorAll(".entwurf-link")
 const projectTitle = horizontalRail.querySelector(".projekt-titel");
 const projectSemester = horizontalRail.querySelector(".projekt-semester");
 const projectCaption = horizontalRail.querySelector(".projekt-caption");
+const previousArrow = horizontalRail.querySelector(".carousel-arrow-up");
+const nextArrow = horizontalRail.querySelector(".carousel-arrow-down");
 const mobileLayout = window.matchMedia("(max-width: 700px)");
 let activeIndex = 0;
 let wheelDistance = 0;
 let wheelResetTimer;
 let swipe;
 let momentumFrame;
+let scrollFrame;
+let pendingSteps = 0;
+let captionTimer;
+let arrowBounceTimer;
+let arrowToBounce = nextArrow;
+const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
 
 function shortestOffset(index) {
     const count = projectCards.length;
@@ -45,8 +53,6 @@ function arrangeCards() {
         card.style.setProperty("--x", `${x}px`);
         card.style.setProperty("--y", `${y}px`);
         card.style.setProperty("--z", `${!isMobile && distance === 0 ? 48 : 0}px`);
-        card.style.setProperty("--tilt", "0deg");
-        card.style.setProperty("--roll", "0deg");
         card.style.setProperty("--lift", `${lift}px`);
         card.style.setProperty("--size", String(scale));
         card.style.setProperty("--opacity", String(distance <= 2 ? 1 : 0));
@@ -68,27 +74,87 @@ function fitMobileTitle() {
     projectTitle.style.fontSize = `${fontSize * (availableWidth - 1) / projectTitle.scrollWidth}px`;
 }
 
-function showProject(index) {
+function scheduleArrowBounce() {
+    window.clearTimeout(arrowBounceTimer);
+    previousArrow.classList.remove("is-bouncing");
+    nextArrow.classList.remove("is-bouncing");
+    arrowToBounce = nextArrow;
+    if (!mobileLayout.matches) return;
+    arrowBounceTimer = window.setTimeout(bounceCarouselArrow, 2000);
+}
+
+function bounceCarouselArrow() {
+    previousArrow.classList.remove("is-bouncing");
+    nextArrow.classList.remove("is-bouncing");
+    arrowToBounce.classList.add("is-bouncing");
+    arrowToBounce = arrowToBounce === nextArrow ? previousArrow : nextArrow;
+    arrowBounceTimer = window.setTimeout(bounceCarouselArrow, 2000);
+}
+
+function revealCarouselDetails() {
+    const activeCard = projectCards[activeIndex];
+    projectTitle.textContent = activeCard.dataset.title || `Projekt ${String(activeIndex + 1).padStart(2, "0")}`;
+    projectSemester.textContent = activeCard.dataset.semester;
+    fitMobileTitle();
+    projectCaption.classList.add("einblenden");
+    previousArrow.inert = false;
+    nextArrow.inert = false;
+    previousArrow.classList.add("einblenden");
+    nextArrow.classList.add("einblenden");
+    scheduleArrowBounce();
+}
+
+function scheduleCarouselDetails(hideArrows = true) {
+    projectCaption.classList.remove("einblenden");
+    previousArrow.classList.remove("is-bouncing");
+    nextArrow.classList.remove("is-bouncing");
+    if (hideArrows) {
+        previousArrow.classList.remove("einblenden");
+        nextArrow.classList.remove("einblenden");
+        previousArrow.inert = true;
+        nextArrow.inert = true;
+    }
+    window.clearTimeout(arrowBounceTimer);
+    window.clearTimeout(captionTimer);
+    captionTimer = window.setTimeout(revealCarouselDetails, reducedMotion.matches ? 1 : 720);
+}
+
+function showProject(index, hideArrows = true) {
     const count = projectCards.length;
     activeIndex = ((index % count) + count) % count;
     horizontalRail.classList.add("entwurf-wechsel");
     arrangeCards();
-    if (projectTitle) {
-        const activeCard = projectCards[activeIndex];
-        projectTitle.textContent = activeCard.dataset.title || `Projekt ${String(activeIndex + 1).padStart(2, "0")}`;
-        projectSemester.textContent = activeCard.dataset.semester;
-        fitMobileTitle();
-        projectCaption.classList.remove("einblenden");
-        void projectCaption.offsetWidth;
-        projectCaption.classList.add("einblenden");
-    }
+    scheduleCarouselDetails(hideArrows);
 }
 
 function scrollProjects(distance) {
+    if (distance && mobileLayout.matches) scheduleCarouselDetails();
     const steps = Math.trunc(distance / 55);
-    if (steps) showProject(activeIndex + steps);
+    if (steps) {
+        pendingSteps += steps;
+        if (!scrollFrame) {
+            scrollFrame = requestAnimationFrame(() => {
+                scrollFrame = null;
+                if (pendingSteps) showProject(activeIndex + pendingSteps);
+                pendingSteps = 0;
+            });
+        }
+    }
     return distance - steps * 55;
 }
+
+function navigateWithArrow(direction) {
+    cancelAnimationFrame(momentumFrame);
+    cancelAnimationFrame(scrollFrame);
+    scrollFrame = null;
+    pendingSteps = 0;
+    wheelDistance = 0;
+    showProject(activeIndex + direction, false);
+}
+
+previousArrow.addEventListener("click", () => navigateWithArrow(-1));
+nextArrow.addEventListener("click", () => navigateWithArrow(1));
+mobileLayout.addEventListener("change", scheduleArrowBounce);
 
 horizontalRail.addEventListener("wheel", (event) => {
     if (event.ctrlKey) return;
@@ -179,10 +245,10 @@ window.addEventListener("keydown", (event) => {
     if (event.target.closest?.("a, input, textarea, select, [contenteditable='true']")) return;
     if (event.key === "ArrowRight" || event.key === "ArrowDown") {
         event.preventDefault();
-        showProject(activeIndex + 1);
+        showProject(activeIndex + 1, false);
     } else if (event.key === "ArrowLeft" || event.key === "ArrowUp") {
         event.preventDefault();
-        showProject(activeIndex - 1);
+        showProject(activeIndex - 1, false);
     }
 });
 
@@ -193,5 +259,5 @@ fitMobileTitle();
 document.fonts?.ready.then(fitMobileTitle);
 requestAnimationFrame(() => {
     document.body.classList.add("entwurf-bereit");
-    projectCaption?.classList.add("einblenden");
+    revealCarouselDetails();
 });

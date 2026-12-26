@@ -46,26 +46,29 @@
     transform:
         translate(-50%, -50%)
         translate3d(var(--x, 0px), var(--y, 0px), var(--z, 0px))
-        perspective(1200px)
         translateY(var(--lift, 0px))
-        rotateY(var(--tilt, 0deg))
-        rotateZ(var(--roll, 0deg))
         scale(var(--size, 1));
     transform-origin: center;
-    transform-style: preserve-3d;
     opacity: var(--opacity, 1);
     z-index: var(--depth, 1);
     transition:
         transform var(--card-motion-duration) cubic-bezier(.2, .78, .2, 1),
         opacity 520ms ease,
-        filter 720ms ease;
-    filter: brightness(var(--brightness, 1));
+        visibility 0s;
     cursor: pointer;
+}
+
+.entwurf-link[aria-hidden="false"] {
     will-change: transform, opacity;
 }
 
+.entwurf-link[aria-hidden="true"] {
+    visibility: hidden;
+    transition-delay: 0s, 0s, 520ms;
+}
+
 .entwurf-karte {
-    filter: grayscale(100%);
+    filter: grayscale(100%) brightness(var(--brightness, 1));
     transition: filter 520ms ease;
     position: relative;
     display: block;
@@ -79,7 +82,7 @@
 }
 
 .entwurf-link[aria-current="true"] .entwurf-karte {
-    filter: grayscale(0%);
+    filter: grayscale(0%) brightness(var(--brightness, 1));
 }
 
 .entwurf-karte.flaeche {
@@ -147,7 +150,7 @@
 }
 
 .projekt-caption.einblenden {
-    animation: titel-fade-unten 560ms cubic-bezier(.2, .7, .2, 1) var(--glow-delay, 0ms) both;
+    animation: titel-fade-unten 560ms cubic-bezier(.2, .7, .2, 1) both;
 }
 
 @keyframes titel-fade-unten {
@@ -157,6 +160,28 @@
 
 .entwurf-seite:not(.entwurf-bereit) .entwurf-link {
     transition: none;
+}
+
+.carousel-arrow {
+    display: none;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 160ms ease;
+}
+
+.carousel-arrow.einblenden {
+    pointer-events: auto;
+    animation: carousel-arrow-enter 560ms cubic-bezier(.2, .7, .2, 1) both;
+}
+
+@keyframes carousel-arrow-enter {
+    from { opacity: 0; transform: translate(-50%, var(--arrow-enter-y)); }
+    to { opacity: 1; transform: translate(-50%, 0); }
+}
+
+.carousel-arrow.is-bouncing .scroll-arrow-glyph,
+.carousel-arrow.is-bouncing::before {
+    animation-iteration-count: 1;
 }
 
 @media (max-width: 700px) {
@@ -193,6 +218,25 @@
     .projekt-semester {
         margin-top: 0;
     }
+
+    .carousel-arrow {
+        position: absolute;
+        z-index: 1001;
+        display: grid;
+    }
+
+    .carousel-arrow-up {
+        --arrow-enter-y: -14px;
+        --arrow-bounce-offset: -0.69em;
+        --circle-bounce-offset: -0.45em;
+        bottom: calc(50% + var(--front-card-width) * 0.53 / 1.5 - 0.075em);
+    }
+
+    .carousel-arrow-down {
+        --arrow-enter-y: 14px;
+        top: calc(50% + var(--front-card-width) * 0.53 / 1.5 - 0.075em);
+        bottom: auto;
+    }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -204,7 +248,8 @@
         transition-duration: 1ms;
     }
 
-    .projekt-caption.einblenden {
+    .projekt-caption.einblenden,
+    .carousel-arrow.einblenden {
         animation-duration: 1ms;
     }
 

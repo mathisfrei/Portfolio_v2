@@ -407,6 +407,15 @@
 }
 
 @media (max-width: 760px) {
+    .project-detail-page .site-header {
+        background: #fff;
+        --header-outline: #000;
+    }
+
+    .project-detail-page .site-header a {
+        color: #000;
+    }
+
     .project-cover:has(> video.project-cover-image) {
         min-height: 0;
         background: #000;
