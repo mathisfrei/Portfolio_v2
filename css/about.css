@@ -112,20 +112,13 @@
     z-index: 2;
     top: 0;
     bottom: 0;
-    width: 50%;
+    left: 0;
+    width: 100%;
     padding: 0;
     border: 0;
     background: transparent;
     cursor: pointer;
     -webkit-tap-highlight-color: transparent;
-}
-
-.portrait-hit-previous {
-    left: 0;
-}
-
-.portrait-hit-next {
-    right: 0;
 }
 
 .portrait-status {
@@ -190,11 +183,11 @@
     }
 
     .portrait-gallery.is-showing-all {
-        --portrait-step: calc((100vw - var(--portrait-width)) / 4);
+        --portrait-stack-origin: 10vw;
+        --portrait-step: 20vw;
         width: 100vw;
         margin-left: -3vw;
         grid-template-columns: minmax(0, 1fr);
-        row-gap: 1em;
     }
 
     .portrait-gallery.is-showing-all .portrait-viewport {
@@ -204,8 +197,10 @@
     }
 
     .portrait-gallery.is-showing-all .portrait-image {
+        --portrait-position-left: calc(10vw + var(--portrait-position) * var(--portrait-step) - var(--portrait-width) / 2);
+        --portrait-start-opacity: 0;
         position: absolute;
-        left: calc(var(--portrait-position) * var(--portrait-step));
+        left: var(--portrait-position-left);
         right: auto;
         z-index: calc(10 - var(--portrait-position));
         width: var(--portrait-width);
@@ -213,26 +208,38 @@
         opacity: 1;
         visibility: visible;
         cursor: pointer;
-        animation: portrait-spread 560ms cubic-bezier(.2, .78, .2, 1) calc(var(--portrait-position) * 60ms) both;
+        animation: portrait-spread 720ms cubic-bezier(.2, .78, .2, 1) calc(var(--portrait-position) * 45ms) both;
+    }
+
+    .portrait-gallery.is-showing-all .portrait-image.is-front {
+        --portrait-start-opacity: 1;
+        animation-duration: 420ms;
+    }
+
+    .portrait-gallery.is-restoring .portrait-information {
+        animation: portrait-information-enter 560ms cubic-bezier(.2, .7, .2, 1) both;
     }
 
     .portrait-gallery.is-showing-all .portrait-hit-area,
-    .portrait-gallery.is-showing-all .portrait-description {
-        display: none;
-    }
-
     .portrait-gallery.is-showing-all .portrait-information {
-        display: block;
-        grid-column: 1;
-        height: auto;
-        padding: 0;
-        margin: 0 10vw;
+        display: none;
     }
 }
 
+@keyframes portrait-information-enter {
+    from { opacity: 0; transform: translateY(14px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 @keyframes portrait-spread {
-    from { transform: translateX(calc(10vw - var(--portrait-position) * var(--portrait-step))); }
-    to { transform: translateX(0); }
+    from {
+        transform: translateX(calc(var(--portrait-stack-origin) - var(--portrait-position-left)));
+        opacity: var(--portrait-start-opacity);
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
 }
 
 .portrait-description {
@@ -260,7 +267,8 @@
         transition: none;
     }
 
-    .portrait-gallery.is-showing-all .portrait-image {
+    .portrait-gallery.is-showing-all .portrait-image,
+    .portrait-gallery.is-restoring .portrait-information {
         animation: none;
     }
 }
@@ -300,14 +308,6 @@
         margin-left: -20vw;
     }
 
-    .portrait-hit-previous {
-        display: none;
-    }
-
-    .portrait-hit-next {
-        width: 100%;
-    }
-
     .portrait-information {
         display: contents;
     }
@@ -317,10 +317,6 @@
         z-index: 3;
         top: calc(var(--portrait-height) * 0.21);
         right: 5vw;
-        font-size: var(--profile-font-size);
-    }
-
-    .custom-cursor.is-portrait-arrow {
         font-size: var(--profile-font-size);
     }
 
@@ -358,4 +354,26 @@
         margin-top: 0;
     }
 
+}
+
+@media (min-width: 761px) and (pointer: fine) {
+    .about-page:has(.portrait-gallery.is-showing-all:not(.is-closing-all) .portrait-track:hover) .custom-cursor::after {
+        content: "fold up";
+        position: absolute;
+        top: calc(100% + 5px);
+        left: 50%;
+        color: #000;
+        font-size: var(--small-font-size);
+        line-height: 1.2;
+        white-space: nowrap;
+        transform-origin: top left;
+    }
+
+    .about-page:has(.portrait-gallery.is-showing-all:not(.is-closing-all) .portrait-track:hover) .custom-cursor.is-hovering::after {
+        transform: scale(calc(1 / 1.5));
+    }
+
+    .about-page:has(.portrait-gallery.is-showing-all:not(.is-closing-all) .portrait-track:hover) .custom-cursor.is-pressed::after {
+        transform: scale(calc(1 / 2.2));
+    }
 }

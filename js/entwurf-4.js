@@ -2,6 +2,7 @@ const horizontalRail = document.querySelector(".horizontal-entwurf");
 const projectCards = Array.from(horizontalRail.querySelectorAll(".entwurf-link"));
 const projectTitle = horizontalRail.querySelector(".projekt-titel");
 const projectSemester = horizontalRail.querySelector(".projekt-semester");
+const projectCategory = horizontalRail.querySelector(".projekt-category");
 const projectCaption = horizontalRail.querySelector(".projekt-caption");
 const previousArrow = horizontalRail.querySelector(".carousel-arrow-up");
 const nextArrow = horizontalRail.querySelector(".carousel-arrow-down");
@@ -95,6 +96,11 @@ function revealCarouselDetails() {
     const activeCard = projectCards[activeIndex];
     projectTitle.textContent = activeCard.dataset.title || `Projekt ${String(activeIndex + 1).padStart(2, "0")}`;
     projectSemester.textContent = activeCard.dataset.semester;
+    projectCategory.replaceChildren(...activeCard.dataset.category.split(" | ").map((category) => {
+        const label = document.createElement("span");
+        label.textContent = category;
+        return label;
+    }));
     fitMobileTitle();
     projectCaption.classList.add("einblenden");
     previousArrow.inert = false;

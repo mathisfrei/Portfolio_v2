@@ -9,6 +9,7 @@
     const status = gallery.querySelector(".portrait-status");
     let activeIndex = 0;
     let showingAll = false;
+    let closingAll = false;
 
     const descriptions = titles.map((title, index) => {
         const paragraph = document.createElement("p");
@@ -19,6 +20,7 @@
     description.replaceChildren(...descriptions);
 
     function showPortrait(index) {
+        if (showingAll && index !== activeIndex) return;
         const nextIndex = (index + portraits.length) % portraits.length;
         if (nextIndex === activeIndex && !showingAll) return;
         const previous = portraits[activeIndex];
@@ -26,11 +28,13 @@
         portraits.forEach((portrait) => portrait.classList.remove("is-leaving"));
         if (!showingAll) previous.classList.add("is-leaving");
         showingAll = false;
-        gallery.classList.remove("is-showing-all");
+        closingAll = false;
+        gallery.classList.remove("is-showing-all", "is-closing-all");
         showAllButton.setAttribute("aria-pressed", "false");
         portraits.forEach((portrait, position) => {
             portrait.setAttribute("aria-hidden", String(position !== activeIndex));
             portrait.removeAttribute("data-clickable");
+            portrait.classList.remove("is-front");
         });
         titles.forEach((title, position) => {
             title.setAttribute("aria-pressed", String(position === activeIndex));
@@ -44,15 +48,18 @@
     function showAllPortraits() {
         if (!desktopLayout.matches) return;
         if (showingAll) {
-            showPortrait(activeIndex);
+            closeAllPortraits();
             return;
         }
         showingAll = true;
+        gallery.classList.remove("is-restoring");
         gallery.classList.add("is-showing-all");
         showAllButton.setAttribute("aria-pressed", "true");
         portraits.forEach((portrait, index) => {
             portrait.classList.remove("is-leaving");
-            portrait.style.setProperty("--portrait-position", (index - activeIndex + portraits.length) % portraits.length);
+            const position = (index - activeIndex + portraits.length) % portraits.length;
+            portrait.style.setProperty("--portrait-position", position);
+            portrait.classList.toggle("is-front", position === 0);
             portrait.setAttribute("aria-hidden", "false");
             portrait.setAttribute("data-clickable", "");
         });
@@ -61,13 +68,33 @@
         status.textContent = `All ${portraits.length} portraits`;
     }
 
-    gallery.querySelector(".portrait-hit-previous").addEventListener("click", () => showPortrait(activeIndex - 1));
-    gallery.querySelector(".portrait-hit-next").addEventListener("click", () => showPortrait(activeIndex + 1));
+    async function closeAllPortraits() {
+        if (closingAll) return;
+        closingAll = true;
+        gallery.classList.add("is-closing-all");
+        const animations = portraits.flatMap((portrait) =>
+            portrait.getAnimations().filter((animation) => animation.animationName === "portrait-spread")
+        );
+        // Reverse the existing timelines from their current positions, including the stagger.
+        animations.forEach((animation) => {
+            animation.reverse();
+            if (animation.effect.target.classList.contains("is-front")) {
+                animation.updatePlaybackRate(-0.5);
+            }
+        });
+        await Promise.allSettled(animations.map((animation) => animation.finished));
+        if (!closingAll || !showingAll) return;
+
+        gallery.classList.add("is-restoring");
+        showPortrait(activeIndex);
+    }
+
+    gallery.querySelector(".portrait-hit-area").addEventListener("click", () => showPortrait(activeIndex + 1));
     titles.forEach((title, index) => title.addEventListener("click", () => showPortrait(index)));
     showAllButton.addEventListener("click", showAllPortraits);
-    portraits.forEach((portrait, index) => portrait.addEventListener("click", () => {
-        if (showingAll) showPortrait(index);
-    }));
+    track.addEventListener("click", () => {
+        if (showingAll) closeAllPortraits();
+    });
     desktopLayout.addEventListener("change", () => {
         if (!desktopLayout.matches && showingAll) showPortrait(activeIndex);
     });
@@ -87,6 +114,6 @@
 
         event.preventDefault();
         event.stopPropagation();
-        showPortrait(activeIndex + direction);
+        if (!showingAll) showPortrait(activeIndex + direction);
     }, true);
 })();
