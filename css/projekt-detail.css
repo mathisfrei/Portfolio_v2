@@ -452,6 +452,10 @@
         object-position: center;
     }
 
+    .project-cover > img.billie-jean-cover-image {
+        object-position: 60% center;
+    }
+
     .project-cover:has(> video.project-cover-image) {
         background: #000;
     }

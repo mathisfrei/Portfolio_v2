@@ -28,12 +28,15 @@
     }
 
     document.addEventListener("DOMContentLoaded", async () => {
-        // Show the page once its visible cover is ready; galleries load on demand.
-        const images = Array.from(document.querySelectorAll(
-            ".entwurf-link[aria-hidden='false'] img, img.project-cover-image"
+        const loadAllImages = document.body.classList.contains("project-detail-page") ||
+            document.body.classList.contains("about-page");
+        // On scrollable pages, wait for the entire image gallery before revealing the page.
+        const images = Array.from(document.querySelectorAll(loadAllImages
+            ? "img"
+            : ".entwurf-link[aria-hidden='false'] img"
         ));
         const coverVideo = document.querySelector("video.project-cover-image");
-        if (!coverVideo) window.addEventListener("load", () => loader.remove(), { once: true });
+        if (!loadAllImages && !coverVideo) window.addEventListener("load", () => loader.remove(), { once: true });
         const ready = images.map(imageReady);
         if (coverVideo) ready.push(videoReady(coverVideo));
         await Promise.all(ready);
