@@ -22,14 +22,17 @@ body {
 }
 
 :root {
-    --cursor-green: rgb(140 255 0);
+    color-scheme: only light;
+    background-color: #fff;
+    color: #000;
     --profile-font-size: clamp(22px, 2.1vw, 40px);
+    --desktop-arrow-font-size: calc(var(--profile-font-size) * 1.15);
     --small-font-size: clamp(11px, calc(10px + 0.5vw), 17px);
 }
 
 ::selection {
-    background: var(--cursor-green);
-    color: #000;
+    background: #000;
+    color: #fff;
 }
 
 .scroll-arrow {
@@ -48,7 +51,7 @@ body {
     background: transparent;
     color: #000;
     font: inherit;
-    font-size: calc(var(--profile-font-size) * 1.15);
+    font-size: var(--desktop-arrow-font-size);
     line-height: 1;
     cursor: pointer;
     transition: transform 320ms ease-in-out;
@@ -206,8 +209,8 @@ body {
         width: 18px;
         height: 18px;
         border-radius: 50%;
-        background: var(--cursor-green);
-        border: 1px solid #fff;
+        background: #fff;
+        border: 1px solid #000;
         opacity: 0;
         pointer-events: none;
         transform: translate(-50%, -50%) scale(1);
@@ -225,6 +228,17 @@ body {
 
     .custom-cursor.is-pressed {
         transform: translate(-50%, -50%) scale(2.2);
+    }
+
+    .custom-cursor.is-portrait-arrow {
+        width: auto;
+        height: auto;
+        border: 0;
+        background: transparent;
+        color: #000;
+        font-size: var(--about-list-font-size);
+        line-height: 1;
+        transform: translate(-50%, -50%);
     }
 }
 

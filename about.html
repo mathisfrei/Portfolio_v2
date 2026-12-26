@@ -3,11 +3,14 @@
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link rel="stylesheet" href="css/style.css?v=43" />
-    <link rel="stylesheet" href="css/about.css?v=28" />
+    <meta name="color-scheme" content="only light" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="stylesheet" href="css/style.css?v=48" />
+    <link rel="stylesheet" href="css/about.css?v=51" />
     <title>About me – Mathis Frei</title>
-    <script src="js/custom-cursor.js" defer></script>
-    <script src="js/scroll-arrow.js?v=10" defer></script>
+    <script src="js/custom-cursor.js?v=2" defer></script>
+    <script src="js/scroll-arrow.js?v=11" defer></script>
+    <script src="js/portrait-gallery.js?v=11" defer></script>
 </head>
 <body class="about-page">
     <script src="js/page-loader.js?v=6"></script>
@@ -43,25 +46,32 @@
             </div>
         </div>
 
-        <section class="hobbies" aria-label="My interests">
-            <div class="hobbies-image" aria-label="Mathis cooking, working out, cutting hair, refereeing and sewing">
-                <img class="hobbies-base-image" src="Bilder_portfolio/Hobby_website_v3-web.webp" alt="" aria-hidden="true" width="2000" height="990" decoding="async" />
-                <button class="hobby-panel" type="button" aria-label="Cooking">
-                    <span class="hobby-description">I’ve always enjoyed cooking, even as a child. I’ve been following a vegan diet since the summer of 2025 and taught myself how to cook plant-based meals. I enjoy trying to turn traditional meat dishes into vegan alternatives.</span>
-                </button>
-                <button class="hobby-panel" type="button" aria-label="Weight training">
-                    <span class="hobby-description">In my free time, I like to work out. Two years ago, I discovered weight training and have been going to the gym more or less regularly ever since.</span>
-                </button>
-                <button class="hobby-panel" type="button" aria-label="Haircutting">
-                    <span class="hobby-description">During the COVID-19 pandemic, I started cutting my brothers’ hair. Shortly after that, my father also entrusted me with cutting his hair. All three of them are still happy customers of mine :). These days, I even cut my own hair.</span>
-                </button>
-                <button class="hobby-panel" type="button" aria-label="Refereeing">
-                    <span class="hobby-description">After a seven-year soccer career, I realized that playing soccer for a club wasn’t as much fun for me anymore. Still, I didn’t want to leave the soccer field entirely, so I started refereeing in 2022. To this day, I enjoy refereeing, and I’ve noticed how it helps me off the field as well.</span>
-                </button>
-                <button class="hobby-panel" type="button" aria-label="Sewing and fashion">
-                    <span class="hobby-description">Fashion is another major interest of mine. In addition to shopping for clothes, I also sew my own clothes and frequently make repairs or alterations to my garments.</span>
-                </button>
+        <section class="portrait-gallery" aria-label="Portrait gallery">
+            <div class="portrait-viewport">
+                <div class="portrait-track">
+                    <img class="portrait-image" src="Bilder_portfolio/Final_Portrait/Mode.webp" alt="Mathis sewing and fashion" width="854" height="1571" decoding="async" aria-hidden="false" />
+                    <img class="portrait-image" src="Bilder_portfolio/Final_Portrait/Schiedsrichter.webp" alt="Mathis refereeing" width="854" height="1571" decoding="async" aria-hidden="true" />
+                    <img class="portrait-image" src="Bilder_portfolio/Final_Portrait/Fitness.webp" alt="Mathis working out" width="854" height="1571" decoding="async" aria-hidden="true" />
+                    <img class="portrait-image" src="Bilder_portfolio/Final_Portrait/Haare_schneiden.webp" alt="Mathis cutting hair" width="854" height="1571" decoding="async" aria-hidden="true" />
+                    <img class="portrait-image" src="Bilder_portfolio/Final_Portrait/Kochen.webp" alt="Mathis cooking" width="854" height="1571" decoding="async" aria-hidden="true" />
+                </div>
+                <button class="portrait-hit-area portrait-hit-previous" type="button" data-portrait-direction="left" aria-label="Previous portrait"></button>
+                <button class="portrait-hit-area portrait-hit-next" type="button" data-portrait-direction="right" aria-label="Next portrait"></button>
             </div>
+            <div class="portrait-information">
+                <ul class="portrait-titles" aria-label="Hobbies">
+                    <li><button type="button" aria-pressed="true" data-description="Fashion is another major interest of mine. In addition to shopping for clothes, I also sew my own clothes and frequently make repairs or alterations to my garments.">Fashion</button></li>
+                    <li><button type="button" aria-pressed="false" data-description="After a seven-year soccer career, I realized that playing soccer for a club wasn’t as much fun for me anymore. Still, I didn’t want to leave the soccer field entirely, so I started refereeing in 2022. To this day, I enjoy refereeing, and I’ve noticed how it helps me off the field as well.">Refereeing</button></li>
+                    <li><button type="button" aria-pressed="false" data-description="In my free time, I like to work out. Two years ago, I discovered weight training and have been going to the gym more or less regularly ever since.">Fitness</button></li>
+                    <li><button type="button" aria-pressed="false" data-description="During the COVID-19 pandemic, I started cutting my brothers’ hair. Shortly after that, my father also entrusted me with cutting his hair. All three of them are still happy customers of mine :). These days, I even cut my own hair.">Haircutting</button></li>
+                    <li><button type="button" aria-pressed="false" data-description="I’ve always enjoyed cooking, even as a child. I’ve been following a vegan diet since the summer of 2025 and taught myself how to cook plant-based meals. I enjoy trying to turn traditional meat dishes into vegan alternatives.">Cooking</button></li>
+                    <li class="portrait-show-all"><button type="button" aria-pressed="false">Show All</button></li>
+                </ul>
+                <div class="portrait-description" aria-live="polite">
+                    <p aria-hidden="false">Fashion is another major interest of mine. In addition to shopping for clothes, I also sew my own clothes and frequently make repairs or alterations to my garments.</p>
+                </div>
+            </div>
+            <span class="portrait-status" aria-live="polite">Portrait 1 of 5</span>
         </section>
 
     </main>

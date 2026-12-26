@@ -1,6 +1,7 @@
 (() => {
     const scrollingElement = document.scrollingElement;
-    const clickLimit = document.body.classList.contains("about-page") ? 1 : 3;
+    const isAboutPage = document.body.classList.contains("about-page");
+    const clickLimit = isAboutPage ? 1 : 3;
     let clicks = 0;
     let dismissed = false;
     let automaticScroll = false;
@@ -23,16 +24,20 @@
     }
 
     const arrow = createArrow("↓", "Scroll down");
-    const topArrow = createArrow("↑", "Back to top");
-    topArrow.classList.add("scroll-arrow-top");
-    topArrow.inert = true;
+    const topArrow = isAboutPage ? null : createArrow("↑", "Back to top");
+    if (topArrow) {
+        topArrow.classList.add("scroll-arrow-top");
+        topArrow.inert = true;
+    }
 
     function updateArrow() {
         const maxScroll = scrollingElement.scrollHeight - scrollingElement.clientHeight;
         const atBottom = maxScroll > 1 && maxScroll - scrollingElement.scrollTop <= 1;
         const showTop = atBottom && !returningToTop;
-        topArrow.classList.toggle("is-visible", showTop);
-        topArrow.inert = !showTop;
+        if (topArrow) {
+            topArrow.classList.toggle("is-visible", showTop);
+            topArrow.inert = !showTop;
+        }
         if (dismissed) return;
         arrow.hidden = clicks >= clickLimit || scrollingElement.scrollHeight - scrollingElement.clientHeight - scrollingElement.scrollTop <= 1;
     }
@@ -53,9 +58,9 @@
     function scheduleBounce() {
         window.clearTimeout(bounceTimer);
         arrow.classList.remove("is-bouncing");
-        topArrow.classList.remove("is-bouncing");
+        topArrow?.classList.remove("is-bouncing");
         bounceTimer = window.setTimeout(() => {
-            if (topArrow.classList.contains("is-visible")) topArrow.classList.add("is-bouncing");
+            if (topArrow?.classList.contains("is-visible")) topArrow.classList.add("is-bouncing");
             else if (!dismissed && !arrow.hidden) arrow.classList.add("is-bouncing");
         }, 3000);
     }
@@ -72,7 +77,7 @@
         updateArrow();
     });
 
-    topArrow.addEventListener("click", () => {
+    topArrow?.addEventListener("click", () => {
         window.clearTimeout(returnTimer);
         returningToTop = true;
         dismissArrow();
@@ -143,7 +148,7 @@
         if (!event.ctrlKey && event.deltaY) manualScrollInput();
     }, { passive: true });
     window.addEventListener("touchmove", (event) => {
-        if (!arrow.contains(event.target) && !topArrow.contains(event.target)) manualScrollInput();
+        if (!arrow.contains(event.target) && !topArrow?.contains(event.target)) manualScrollInput();
     }, { passive: true });
     window.addEventListener("keydown", (event) => {
         if (event.target === arrow || event.target === topArrow || event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;

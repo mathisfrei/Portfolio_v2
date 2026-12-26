@@ -642,6 +642,22 @@
         width: 94%;
     }
 
+    .midcentury-gallery .layout1-image-pair {
+        width: 100%;
+        grid-template-columns: minmax(0, 1fr);
+        justify-items: center;
+        gap: 6vw;
+    }
+
+    .midcentury-gallery .layout1-image-pair img:first-child {
+        order: 2;
+        width: 94%;
+    }
+
+    .midcentury-gallery .layout1-image-pair img:last-child {
+        width: 80%;
+    }
+
     :is(.master-gallery, .hacktion-gallery) .master-poster {
         width: 94%;
     }

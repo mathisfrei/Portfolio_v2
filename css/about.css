@@ -1,4 +1,5 @@
 .about-page {
+    --about-list-font-size: calc(var(--small-font-size) * 1.3);
     min-height: 100svh;
     color: #080808;
     overflow-x: hidden;
@@ -41,7 +42,7 @@
 .about-facts {
     align-self: start;
     margin-top: calc(15px - 0.25em);
-    font-size: var(--small-font-size);
+    font-size: var(--about-list-font-size);
     line-height: 1.2;
     text-align: left;
     overflow-wrap: anywhere;
@@ -57,80 +58,284 @@
     margin-top: 1lh;
 }
 
-.hobbies {
-    margin-top: clamp(32px, 7vw, 110px);
-    background: #fff;
-}
-
-.hobbies-image {
+.portrait-gallery {
+    --portrait-width: min(70vw, calc(90svh * 854 / 1571));
+    --portrait-height: calc(var(--portrait-width) * 1571 / 854);
     position: relative;
     display: grid;
-    width: 100%;
-    aspect-ratio: 4846 / 2400;
-    grid-template-columns: repeat(5, minmax(0, 1fr));
-    overflow: visible;
+    grid-template-columns: var(--portrait-width) minmax(0, 1fr);
+    align-items: start;
+    column-gap: 2vw;
+    width: calc(100% - 7vw);
+    margin-left: 7vw;
+    margin-top: clamp(32px, 7vw, 110px);
+}
+
+.portrait-viewport {
+    position: relative;
+    overflow: hidden;
+    aspect-ratio: 854 / 1571;
+}
+
+.portrait-track {
+    position: relative;
+    height: 100%;
     isolation: isolate;
 }
 
-.hobbies-base-image {
+.portrait-image {
     position: absolute;
-    z-index: 0;
     inset: 0;
     display: block;
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
+    opacity: 0;
+    visibility: hidden;
 }
 
-.hobby-panel {
-    position: relative;
+.portrait-image[aria-hidden="false"] {
     z-index: 1;
-    min-width: 0;
+    opacity: 1;
+    visibility: visible;
+}
+
+.portrait-image.is-leaving {
+    z-index: 2;
+    opacity: 0;
+    visibility: visible;
+    transition: opacity 280ms ease-out;
+}
+
+.portrait-hit-area {
+    position: absolute;
+    z-index: 2;
+    top: 0;
+    bottom: 0;
+    width: 50%;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.portrait-hit-previous {
+    left: 0;
+}
+
+.portrait-hit-next {
+    right: 0;
+}
+
+.portrait-status {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+}
+
+.portrait-information {
+    display: grid;
+    grid-template-rows: auto minmax(0, 1fr);
+    align-items: start;
+    row-gap: 1em;
+    height: var(--portrait-height);
+    padding-top: calc(var(--portrait-height) * 0.21);
+    padding-bottom: calc(var(--portrait-height) * 0.05);
+    font-size: var(--about-list-font-size);
+}
+
+.portrait-titles {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    font-size: var(--about-list-font-size);
+    font-weight: 400;
+    line-height: 1.2;
+}
+
+.portrait-titles button {
+    display: block;
     padding: 0;
     border: 0;
     background: transparent;
     color: #000;
     font: inherit;
+    text-align: left;
+    opacity: 0.5;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.portrait-hit-area:focus,
+.portrait-titles button:focus {
+    outline: none;
+}
+
+.portrait-titles button[aria-pressed="true"] {
+    opacity: 1;
+}
+
+.portrait-show-all {
+    display: none;
+    margin-top: 1lh;
+}
+
+@media (min-width: 761px) {
+    .portrait-show-all {
+        display: block;
+    }
+
+    .portrait-gallery.is-showing-all {
+        --portrait-step: calc((100vw - var(--portrait-width)) / 4);
+        width: 100vw;
+        margin-left: -3vw;
+        grid-template-columns: minmax(0, 1fr);
+        row-gap: 1em;
+    }
+
+    .portrait-gallery.is-showing-all .portrait-viewport {
+        width: 100%;
+        height: var(--portrait-height);
+        aspect-ratio: auto;
+    }
+
+    .portrait-gallery.is-showing-all .portrait-image {
+        position: absolute;
+        left: calc(var(--portrait-position) * var(--portrait-step));
+        right: auto;
+        z-index: calc(10 - var(--portrait-position));
+        width: var(--portrait-width);
+        object-fit: contain;
+        opacity: 1;
+        visibility: visible;
+        cursor: pointer;
+        animation: portrait-spread 560ms cubic-bezier(.2, .78, .2, 1) calc(var(--portrait-position) * 60ms) both;
+    }
+
+    .portrait-gallery.is-showing-all .portrait-hit-area,
+    .portrait-gallery.is-showing-all .portrait-description {
+        display: none;
+    }
+
+    .portrait-gallery.is-showing-all .portrait-information {
+        display: block;
+        grid-column: 1;
+        height: auto;
+        padding: 0;
+        margin: 0 10vw;
+    }
+}
+
+@keyframes portrait-spread {
+    from { transform: translateX(calc(10vw - var(--portrait-position) * var(--portrait-step))); }
+    to { transform: translateX(0); }
+}
+
+.portrait-description {
+    display: grid;
+    align-self: end;
+    width: min(100%, max(24ch, calc(51vw - var(--portrait-width))));
+    margin: 0;
     font-size: var(--small-font-size);
     line-height: 1.2;
-    text-align: left;
-    cursor: pointer;
 }
 
-.hobby-description {
-    position: absolute;
-    top: 97%;
-    inset-inline: 0;
-    padding-inline-end: min(12px, 1vw);
-    padding-bottom: 3vw;
-    overflow-wrap: anywhere;
-    opacity: 0;
+.portrait-description p {
+    grid-area: 1 / 1;
+    align-self: end;
+    margin: 0;
     visibility: hidden;
-    pointer-events: none;
-    transition: opacity 240ms ease, visibility 240ms;
 }
 
-.hobby-panel:hover .hobby-description,
-.hobby-panel:focus-visible .hobby-description {
-    opacity: 1;
+.portrait-description p[aria-hidden="false"] {
     visibility: visible;
 }
 
-.hobby-panel:focus-visible {
-    outline: 2px solid #fff;
-    outline-offset: -4px;
+@media (prefers-reduced-motion: reduce) {
+    .portrait-image.is-leaving {
+        transition: none;
+    }
+
+    .portrait-gallery.is-showing-all .portrait-image {
+        animation: none;
+    }
 }
 
-@media (prefers-reduced-motion: reduce) {
-    .hobby-description {
-        transition: none;
+@media (max-width: 1000px) {
+    .portrait-information {
+        grid-column: 1 / -1;
+        grid-template-rows: auto auto;
+        height: auto;
+        padding: 0;
+        margin-top: 1em;
+    }
+
+    .portrait-description {
+        width: 100%;
+    }
+
+    .portrait-description p {
+        align-self: start;
     }
 }
 
 @media (max-width: 760px) {
+    .about-page {
+        --about-list-font-size: var(--small-font-size);
+    }
+
+    .portrait-gallery {
+        --portrait-width: min(100vw, calc(100svh * 854 / 1571));
+        grid-template-columns: minmax(0, 1fr);
+        width: 100%;
+        margin-left: 0;
+    }
+
+    .portrait-viewport {
+        width: var(--portrait-width);
+        margin-left: -20vw;
+    }
+
+    .portrait-hit-previous {
+        display: none;
+    }
+
+    .portrait-hit-next {
+        width: 100%;
+    }
+
+    .portrait-information {
+        display: contents;
+    }
+
+    .portrait-titles {
+        position: absolute;
+        z-index: 3;
+        top: calc(var(--portrait-height) * 0.21);
+        right: 5vw;
+        font-size: var(--profile-font-size);
+    }
+
+    .custom-cursor.is-portrait-arrow {
+        font-size: var(--profile-font-size);
+    }
+
+    .portrait-description {
+        grid-column: 1;
+        grid-row: 2;
+        align-self: start;
+        width: 100%;
+        margin-top: 0.5em;
+    }
+
     .about-content {
         width: 94%;
         padding-top: 74px;
+        padding-bottom: 9vw;
     }
 
     .about-title {
@@ -151,13 +356,6 @@
 
     .about-facts ul + ul {
         margin-top: 0;
-    }
-
-}
-
-@media (max-width: 480px) {
-    .hobbies-image {
-        aspect-ratio: 1 / 1.2;
     }
 
 }
