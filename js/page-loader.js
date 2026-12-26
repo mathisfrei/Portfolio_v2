@@ -13,20 +13,30 @@
         });
     }
 
-    window.addEventListener("load", () => loader.remove(), { once: true });
+    function videoReady(video) {
+        if (video.readyState >= 2 || video.error) return Promise.resolve();
+        return new Promise((resolve) => {
+            const events = ["loadeddata", "playing", "error"];
+            const finish = () => {
+                events.forEach((event) => video.removeEventListener(event, finish));
+                window.clearTimeout(timeout);
+                resolve();
+            };
+            const timeout = window.setTimeout(finish, 5000);
+            events.forEach((event) => video.addEventListener(event, finish));
+        });
+    }
 
     document.addEventListener("DOMContentLoaded", async () => {
         // Show the page once its visible cover is ready; galleries load on demand.
         const images = Array.from(document.querySelectorAll(
             ".entwurf-link[aria-hidden='false'] img, img.project-cover-image"
         ));
-        const coverVideo = document.querySelector("video.project-cover-image[poster]");
-        if (coverVideo && coverVideo.readyState < 2) {
-            const poster = new Image();
-            poster.src = coverVideo.poster;
-            images.push(poster);
-        }
-        await Promise.all(images.map(imageReady));
+        const coverVideo = document.querySelector("video.project-cover-image");
+        if (!coverVideo) window.addEventListener("load", () => loader.remove(), { once: true });
+        const ready = images.map(imageReady);
+        if (coverVideo) ready.push(videoReady(coverVideo));
+        await Promise.all(ready);
         loader.remove();
     }, { once: true });
 })();
