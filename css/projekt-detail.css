@@ -1,6 +1,6 @@
 .project-detail-page {
     min-height: 100svh;
-    overflow-x: hidden;
+    overflow-x: clip;
     background: #fff;
 }
 
@@ -24,9 +24,9 @@
 }
 
 .project-cover {
-    position: sticky;
+    position: fixed;
     z-index: 1;
-    top: 0;
+    inset: 0 0 auto;
     display: grid;
     width: 100%;
     height: 100svh;
@@ -36,6 +36,11 @@
     padding: 0;
     background: #fff;
     isolation: isolate;
+    contain: paint;
+}
+
+.project-cover.is-covered {
+    visibility: hidden;
 }
 
 .project-title {
@@ -87,7 +92,7 @@
 .project-cover-stage {
     position: relative;
     z-index: 0;
-    height: 400svh;
+    height: 300svh;
 }
 
 .project-cover-image,
@@ -164,15 +169,13 @@
     opacity: var(--blur-opacity, 0);
     -webkit-mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
     mask-image: linear-gradient(to bottom, #000 0%, #000 42%, transparent 100%);
-    will-change: opacity;
     pointer-events: none;
 }
 
 .project-work {
     position: relative;
     z-index: 2;
-    /* Let the white panel travel a full viewport before the sticky cover releases. */
-    margin-top: -100svh;
+    /* The gallery scrolls over the stationary cover in its own stacking layer. */
     min-height: 150svh;
     background: #fff;
 }
@@ -420,13 +423,6 @@
     gap: 1.5vw;
 }
 
-@media (min-width: 761px) {
-    .project-detail-page {
-        overflow-x: clip;
-    }
-
-}
-
 @media (max-width: 760px) {
     .typo-process-title {
         font-size: var(--small-font-size);
@@ -462,7 +458,7 @@
     }
 
     .project-detail-page .project-work {
-        /* The gallery must cover the full overlap with the sticky cover, even on short projects. */
+        /* Keep the entire final viewport white, including on short projects. */
         min-height: 100svh;
         min-height: max(100svh, 100dvh);
     }
