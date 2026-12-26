@@ -4,21 +4,35 @@
     let clicks = 0;
     let dismissed = false;
     let automaticScroll = false;
+    let returningToTop = false;
     let automaticScrollTimer;
     let previousScrollTop = Math.max(0, scrollingElement.scrollTop);
     let returnTimer;
     let bounceTimer;
-    const arrow = document.createElement("button");
-    arrow.className = "scroll-arrow";
-    arrow.type = "button";
-    const glyph = document.createElement("span");
-    glyph.className = "scroll-arrow-glyph";
-    glyph.textContent = "↓";
-    arrow.append(glyph);
-    arrow.setAttribute("aria-label", "Scroll down");
-    document.body.append(arrow);
+    function createArrow(direction, label) {
+        const button = document.createElement("button");
+        button.className = "scroll-arrow";
+        button.type = "button";
+        const glyph = document.createElement("span");
+        glyph.className = "scroll-arrow-glyph";
+        glyph.textContent = direction;
+        button.append(glyph);
+        button.setAttribute("aria-label", label);
+        document.body.append(button);
+        return button;
+    }
+
+    const arrow = createArrow("↓", "Scroll down");
+    const topArrow = createArrow("↑", "Back to top");
+    topArrow.classList.add("scroll-arrow-top");
+    topArrow.inert = true;
 
     function updateArrow() {
+        const maxScroll = scrollingElement.scrollHeight - scrollingElement.clientHeight;
+        const atBottom = maxScroll > 1 && maxScroll - scrollingElement.scrollTop <= 1;
+        const showTop = atBottom && !returningToTop;
+        topArrow.classList.toggle("is-visible", showTop);
+        topArrow.inert = !showTop;
         if (dismissed) return;
         arrow.hidden = clicks >= clickLimit || scrollingElement.scrollHeight - scrollingElement.clientHeight - scrollingElement.scrollTop <= 1;
     }
@@ -26,14 +40,23 @@
     function keepAutomaticScrollActive() {
         automaticScroll = true;
         window.clearTimeout(automaticScrollTimer);
-        automaticScrollTimer = window.setTimeout(() => { automaticScroll = false; }, 300);
+        automaticScrollTimer = window.setTimeout(() => {
+            automaticScroll = false;
+            if (returningToTop) {
+                returningToTop = false;
+                if (scrollingElement.scrollTop <= 1) scheduleReturn();
+                updateArrow();
+            }
+        }, 300);
     }
 
     function scheduleBounce() {
         window.clearTimeout(bounceTimer);
         arrow.classList.remove("is-bouncing");
+        topArrow.classList.remove("is-bouncing");
         bounceTimer = window.setTimeout(() => {
-            if (!dismissed && !arrow.hidden) arrow.classList.add("is-bouncing");
+            if (topArrow.classList.contains("is-visible")) topArrow.classList.add("is-bouncing");
+            else if (!dismissed && !arrow.hidden) arrow.classList.add("is-bouncing");
         }, 3000);
     }
 
@@ -47,6 +70,17 @@
         keepAutomaticScrollActive();
         window.scrollTo({ top: scrollTarget, behavior: reducedMotion ? "auto" : "smooth" });
         updateArrow();
+    });
+
+    topArrow.addEventListener("click", () => {
+        window.clearTimeout(returnTimer);
+        returningToTop = true;
+        dismissArrow();
+        scheduleBounce();
+        keepAutomaticScrollActive();
+        updateArrow();
+        const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        window.scrollTo({ top: 0, behavior: reducedMotion ? "auto" : "smooth" });
     });
 
     function dismissArrow() {
@@ -77,6 +111,7 @@
         window.clearTimeout(returnTimer);
         window.clearTimeout(automaticScrollTimer);
         automaticScroll = false;
+        returningToTop = false;
         dismissArrow();
         if (scrollingElement.scrollTop <= 1) scheduleReturn();
     }
@@ -90,6 +125,7 @@
             scheduleBounce();
             dismissArrow();
             scheduleReturn();
+            updateArrow();
             return;
         }
         if (direction === 0) return;
@@ -107,10 +143,10 @@
         if (!event.ctrlKey && event.deltaY) manualScrollInput();
     }, { passive: true });
     window.addEventListener("touchmove", (event) => {
-        if (!arrow.contains(event.target)) manualScrollInput();
+        if (!arrow.contains(event.target) && !topArrow.contains(event.target)) manualScrollInput();
     }, { passive: true });
     window.addEventListener("keydown", (event) => {
-        if (event.target === arrow || event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
+        if (event.target === arrow || event.target === topArrow || event.target.closest?.("input, textarea, select, [contenteditable='true']")) return;
         if (["ArrowUp", "ArrowDown", "PageUp", "PageDown", "Home", "End", " "].includes(event.key)) manualScrollInput();
     });
     window.addEventListener("resize", updateArrow);
