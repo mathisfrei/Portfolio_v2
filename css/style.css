@@ -256,8 +256,10 @@ body {
 
 
 @media (max-width: 760px), (hover: none) and (pointer: coarse) {
-    html {
-        background: #fff;
+    html,
+    body {
+        background-color: #fff;
+        color-scheme: only light;
         overscroll-behavior-y: none;
     }
 
@@ -270,6 +272,17 @@ body {
         --header-outline: #000;
         transition: none;
         transform: translateZ(0);
+    }
+
+    body:is(.about-page, .entwurf-seite, .project-detail-page) .site-header::before {
+        content: "";
+        position: absolute;
+        left: -1px;
+        right: -1px;
+        bottom: calc(100% - 1px);
+        height: max(160px, env(safe-area-inset-top, 0px));
+        background: #fff;
+        pointer-events: none;
     }
 
     body:is(.about-page, .entwurf-seite, .project-detail-page) .site-header a {

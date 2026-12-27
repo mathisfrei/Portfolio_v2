@@ -71,6 +71,7 @@
     filter: grayscale(100%) brightness(var(--brightness, 1));
     transition: filter 520ms ease;
     position: relative;
+    z-index: 1;
     display: block;
     width: 100%;
     height: 100%;
@@ -92,23 +93,16 @@
 .entwurf-link::before {
     content: "";
     position: absolute;
-    inset: 0;
-    border-radius: inherit;
-    box-shadow:
-        0 -24px 90px 16px rgb(var(--glow-top) / 0.65),
-        24px 0 90px 16px rgb(var(--glow-right) / 0.65),
-        -24px 0 90px 16px rgb(var(--glow-left) / 0.65);
-    mask-image: linear-gradient(to bottom, #000 calc(100% - 100px), transparent 100%);
-    mask-size: calc(100% + 400px) calc(100% + 200px);
-    mask-position: center bottom;
-    mask-repeat: no-repeat;
-    mask-clip: no-clip;
+    inset: -30px -140px;
+    background:
+        radial-gradient(ellipse 125px 50% at calc(100% - 140px) 50%, rgb(var(--glow-right) / 1), transparent 100%),
+        radial-gradient(ellipse 125px 50% at 140px 50%, rgb(var(--glow-left) / 1), transparent 100%);
     opacity: 0;
     pointer-events: none;
 }
 
 .entwurf-bereit .entwurf-link[aria-current="true"]::before {
-    opacity: 0.6;
+    opacity: 0.7;
     transition: opacity 700ms ease-in-out var(--glow-delay, 0ms);
 }
 
@@ -199,15 +193,6 @@
 
     .entwurf-karte {
         border-radius: 10px;
-    }
-
-    .entwurf-link::before {
-        box-shadow:
-            0 -24px 90px 16px rgb(var(--glow-top) / 0.65),
-            24px 0 90px 16px rgb(var(--glow-right) / 0.65),
-            0 24px 90px 16px rgb(var(--glow-bottom) / 0.65),
-            -24px 0 90px 16px rgb(var(--glow-left) / 0.65);
-        mask-image: none;
     }
 
     .projekt-caption {
