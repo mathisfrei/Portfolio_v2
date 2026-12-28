@@ -1,6 +1,6 @@
 const coverStage = document.querySelector(".project-cover-stage");
 const cover = coverStage?.querySelector(".project-cover");
-const projectTitle = cover?.querySelector(".project-title");
+const projectHeading = cover?.querySelector(".project-heading");
 const projectDescription = cover?.querySelector(".project-description");
 const projectWork = document.querySelector(".project-work");
 const coverVideo = cover?.querySelector("video");
@@ -49,7 +49,7 @@ if (coverStage && cover) {
             previousBlurOpacity = blurOpacity;
         }
         const showTitle = blurOpacity >= 1 && progress < .52;
-        projectTitle?.classList.toggle("is-visible", showTitle);
+        projectHeading?.classList.toggle("is-visible", showTitle);
         projectDescription?.classList.toggle("is-visible", progress >= .52);
         scheduled = false;
     };

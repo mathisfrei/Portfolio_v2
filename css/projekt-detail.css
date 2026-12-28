@@ -43,27 +43,38 @@
     visibility: hidden;
 }
 
-.project-title {
+.project-heading {
     position: absolute;
     z-index: 2;
     top: calc(70px + env(safe-area-inset-top, 0px));
     left: 32px;
     right: 32px;
-    margin: 0 0 0 -0.055em;
     color: #fff;
-    font-size: clamp(58px, 7.2vw, 140px);
-    font-weight: 400;
-    letter-spacing: 0.005em;
-    line-height: .98;
     opacity: 0;
     pointer-events: none;
     transform: translateY(14px);
     transition: opacity 260ms ease, transform 260ms ease;
 }
 
-.project-title.is-visible {
+.project-heading.is-visible {
     opacity: 1;
     transform: translateY(0);
+}
+
+.project-title {
+    margin: 0 0 0 -0.055em;
+    font-size: clamp(58px, 7.2vw, 140px);
+    font-weight: 400;
+    letter-spacing: 0.005em;
+    line-height: .98;
+}
+
+.project-meta {
+    margin: .35em 0 0;
+    font-size: calc(var(--small-font-size) * 1.3);
+    font-weight: 400;
+    letter-spacing: .01em;
+    line-height: 1.15;
 }
 
 .project-description {
@@ -74,7 +85,7 @@
     width: min(72vw, 1250px);
     margin: 0;
     color: #fff;
-    font-size: clamp(22px, 2.1vw, 40px);
+    font-size: var(--profile-font-size);
     font-weight: 400;
     letter-spacing: 0.01em;
     line-height: 1.15;
@@ -550,10 +561,15 @@
     }
 
     .project-cover > video.project-cover-image {
-        width: 100%;
+        width: 115%;
+        max-width: none;
         border: 0;
         object-fit: contain;
         object-position: center;
+    }
+
+    .project-cover > video.layout1-video {
+        width: 106%;
     }
 
     .master-gallery {
@@ -681,11 +697,18 @@
         height: calc(94vw * 2000 / var(--poster-width));
     }
 
-    .project-title {
+    .project-heading {
         top: calc(68px + env(safe-area-inset-top, 0px));
         left: 18px;
         right: 18px;
+    }
+
+    .project-title {
         font-size: clamp(48px, 12vw, 88px);
+    }
+
+    .project-meta {
+        font-size: var(--small-font-size);
     }
 
     .project-description {
@@ -693,7 +716,7 @@
         left: 18px;
         width: calc(100% - 36px);
         max-width: none;
-        font-size: clamp(20px, 4.4vw, 28px);
+        font-size: var(--profile-font-size);
     }
 }
 
