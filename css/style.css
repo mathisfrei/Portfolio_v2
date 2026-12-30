@@ -213,9 +213,9 @@ body {
         border: 1px solid #000;
         opacity: 0;
         pointer-events: none;
-        transform: translate(-50%, -50%) scale(1);
-        transition: transform 160ms ease, opacity 120ms ease;
-        will-change: left, top, transform;
+        transform: translate(-50%, -50%);
+        transition: width 160ms ease, height 160ms ease, opacity 120ms ease;
+        will-change: left, top;
     }
 
     .custom-cursor.is-visible {
@@ -223,11 +223,13 @@ body {
     }
 
     .custom-cursor.is-hovering {
-        transform: translate(-50%, -50%) scale(1.5);
+        width: 27px;
+        height: 27px;
     }
 
     .custom-cursor.is-pressed {
-        transform: translate(-50%, -50%) scale(2.2);
+        width: 39.6px;
+        height: 39.6px;
     }
 
     .custom-cursor.is-portrait-arrow {

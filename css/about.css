@@ -366,14 +366,5 @@
         font-size: var(--small-font-size);
         line-height: 1.2;
         white-space: nowrap;
-        transform-origin: top left;
-    }
-
-    .about-page:has(.portrait-gallery.is-showing-all:not(.is-closing-all) .portrait-track:hover) .custom-cursor.is-hovering::after {
-        transform: scale(calc(1 / 1.5));
-    }
-
-    .about-page:has(.portrait-gallery.is-showing-all:not(.is-closing-all) .portrait-track:hover) .custom-cursor.is-pressed::after {
-        transform: scale(calc(1 / 2.2));
     }
 }
